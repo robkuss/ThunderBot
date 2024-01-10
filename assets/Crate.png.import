@@ -2,7 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
+<<<<<<< HEAD
 uid="uid://4wxslx5l0yex"
+=======
+uid="uid://osjbcukdgsia"
+>>>>>>> 873e05cfb2d1e5cafd562d1d0717170ccd8d1e56
 path="res://.godot/imported/Crate.png-ca7dcd5b754df0701e3f514784eef66e.ctex"
 metadata={
 "vram_texture": false

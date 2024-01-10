@@ -2,7 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
+<<<<<<< HEAD
 uid="uid://dg6uq580p164d"
+=======
+uid="uid://70wge6mlf6gi"
+>>>>>>> 873e05cfb2d1e5cafd562d1d0717170ccd8d1e56
 path="res://.godot/imported/Grass 1.png-dff53a54408dfa1ca09d49eccb5c8f05.ctex"
 metadata={
 "vram_texture": false

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dadhyqk04s6we"
-path="res://.godot/imported/thunderbot_idle_1.png-e6054e9b8560a4a5e1f9a8cf89b52417.ctex"
+uid="uid://b8jka1vihmfey"
+path="res://.godot/imported/SleepingCloud.png-cdcf374385a0c819d9cff3c7b026402f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/thunderbot_idle_1.png"
-dest_files=["res://.godot/imported/thunderbot_idle_1.png-e6054e9b8560a4a5e1f9a8cf89b52417.ctex"]
+source_file="res://assets/SleepingCloud.png"
+dest_files=["res://.godot/imported/SleepingCloud.png-cdcf374385a0c819d9cff3c7b026402f.ctex"]
 
 [params]
 

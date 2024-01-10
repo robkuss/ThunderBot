@@ -2,7 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
+<<<<<<< HEAD
 uid="uid://c488sty5t1q85"
+=======
+uid="uid://cpgiip22n30ls"
+>>>>>>> 873e05cfb2d1e5cafd562d1d0717170ccd8d1e56
 path="res://.godot/imported/RockTransitions.png-89a69c1cd4290573fb8a282ac991d871.ctex"
 metadata={
 "vram_texture": false

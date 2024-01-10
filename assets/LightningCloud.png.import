@@ -2,7 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
+<<<<<<< HEAD
 uid="uid://iellqbbbg8gp"
+=======
+uid="uid://cqm6gatnh0mht"
+>>>>>>> 873e05cfb2d1e5cafd562d1d0717170ccd8d1e56
 path="res://.godot/imported/LightningCloud.png-29926ba7bc8ec3196ca13670029f65b9.ctex"
 metadata={
 "vram_texture": false

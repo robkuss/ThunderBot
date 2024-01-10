@@ -2,7 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
+<<<<<<< HEAD
 uid="uid://dr538tiftfn8q"
+=======
+uid="uid://cjs15i6qhbhft"
+>>>>>>> 873e05cfb2d1e5cafd562d1d0717170ccd8d1e56
 path="res://.godot/imported/wrench.png-39f6665c29d6e5f1874a73540de1c34f.ctex"
 metadata={
 "vram_texture": false

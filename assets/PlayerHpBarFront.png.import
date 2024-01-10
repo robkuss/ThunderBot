@@ -2,7 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
+<<<<<<< HEAD
 uid="uid://qh6q6psn4cyi"
+=======
+uid="uid://d12churduaoyr"
+>>>>>>> 873e05cfb2d1e5cafd562d1d0717170ccd8d1e56
 path="res://.godot/imported/PlayerHpBarFront.png-37f97fb9bd3000d19824fb12d34f7d8a.ctex"
 metadata={
 "vram_texture": false

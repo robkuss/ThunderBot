@@ -2,7 +2,11 @@
 
 importer="texture"
 type="CompressedTexture2D"
+<<<<<<< HEAD
 uid="uid://dvh3ecp0c3mai"
+=======
+uid="uid://ckljdyvlisvm4"
+>>>>>>> 873e05cfb2d1e5cafd562d1d0717170ccd8d1e56
 path="res://.godot/imported/Shadow.png-8298607a35fda3dc5de9badbe94e9544.ctex"
 metadata={
 "vram_texture": false
