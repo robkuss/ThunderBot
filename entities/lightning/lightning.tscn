@@ -10,7 +10,6 @@ shader_parameter/amp_start = 0.5
 shader_parameter/amp_coeff = 0.5
 shader_parameter/freq_coeff = 1.5
 shader_parameter/speed = 0.5
-shader_parameter/blink_freq = 1e-05
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_byys8"]
 
