@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://ytkv42c10utj"]
+
+[ext_resource type="Shader" path="res://entities/lightning/lightning_alternate.gdshader" id="1_er5ow"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bnriw"]
+shader = ExtResource("1_er5ow")
+shader_parameter/effect_color = Color(0.85098, 0.752941, 0.0666667, 1)
+shader_parameter/octave_count = 10
+shader_parameter/amp_start = 0.5
+shader_parameter/amp_coeff = 0.5
+shader_parameter/freq_coeff = 1.5
+shader_parameter/speed = 0.5
+shader_parameter/blink_freq = 1e-05
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_byys8"]
+
+[node name="lightning" type="Sprite2D"]
+material = SubResource("ShaderMaterial_bnriw")
+position = Vector2(145.313, 54)
+scale = Vector2(173.375, 239)
+texture = SubResource("CanvasTexture_byys8")

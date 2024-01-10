@@ -1,9 +1,14 @@
-[gd_scene load_steps=3 format=3 uid="uid://bkn07xoxf5871"]
+[gd_scene load_steps=4 format=3 uid="uid://bkn07xoxf5871"]
 
+[ext_resource type="PackedScene" uid="uid://ytkv42c10utj" path="res://entities/lightning/lightning.tscn" id="1_ijv7a"]
 [ext_resource type="PackedScene" uid="uid://dp2wrumco0isy" path="res://entities/tilemap/tile_map.tscn" id="1_vq20g"]
 [ext_resource type="PackedScene" uid="uid://bemuw8kdskie8" path="res://entities/player/player.tscn" id="2_27hof"]
 
 [node name="Main" type="Node"]
+
+[node name="lightning" parent="." instance=ExtResource("1_ijv7a")]
+z_index = 1
+position = Vector2(80, -35.816)
 
 [node name="TileMap" parent="." instance=ExtResource("1_vq20g")]
 
