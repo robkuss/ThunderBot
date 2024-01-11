@@ -1,7 +1,7 @@
 [gd_scene load_steps=10 format=3 uid="uid://ch624lnkgw2m0"]
 
 [ext_resource type="Script" path="res://entities/lightningCloud/lightningCloud.gd" id="1_7ha80"]
-[ext_resource type="Texture2D" uid="uid://06y1uca4cnlt" path="res://assets/LightningCloud.png" id="2_67akp"]
+[ext_resource type="Texture2D" uid="uid://dq6pdfvk1tp01" path="res://assets/LightningCloud.png" id="2_67akp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j2015"]
 atlas = ExtResource("2_67akp")
@@ -61,5 +61,5 @@ texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_3vxvu")
 frame_progress = 0.224047
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
-polygon = PackedVector2Array(-21, -1, -22, 1, -23, 6, -20, 11, -11, 11, -9, 11, 5, 11, 16, 10, 21, 8, 23, 5, 21, 1, 19, -3, 20, -5, 16, -10, 12, -10, 11, -8, 6, -11, 2, -11, 0, -9, -5, -13, -9, -13, -12, -10, -13, -7, -16, -8, -18, -8, -20, -7)
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-23, 2, -23, 8, -22, 8, -22, 9, -21, 9, -21, 10, -20, 10, -20, 11, -10, 11, -10, 12, 6, 12, 6, 11, 16, 11, 16, 10, 20, 10, 20, 9, 22, 9, 22, 7, 23, 7, 23, 3, 22, 3, 22, 1, 21, 1, 21, 0, 20, 0, 20, -4, 21, -4, 21, -6, 20, -6, 20, -7, 19, -7, 19, -8, 18, -8, 18, -9, 17, -9, 17, -10, 12, -10, 12, -9, 11, -9, 11, -8, 9, -8, 9, -9, 8, -9, 8, -10, 7, -10, 7, -11, 1, -11, 1, -10, 0, -10, 0, -9, -1, -9, -1, -10, -2, -10, -2, -11, -3, -11, -3, -12, -4, -12, -4, -13, -10, -13, -10, -12, -11, -12, -11, -11, -12, -11, -12, -10, -13, -10, -13, -9, -14, -9, -14, -8, -19, -8, -19, -7, -20, -7, -20, -6, -21, -6, -21, -2, -20, -2, -20, -1, -20, 0, -21, 0, -21, 1, -22, 1, -22, 2)
