@@ -1,15 +1,36 @@
-[gd_scene load_steps=3 format=3 uid="uid://cv2lbvep5sn6u"]
+[gd_scene load_steps=7 format=3 uid="uid://cv2lbvep5sn6u"]
 
-[ext_resource type="Texture2D" uid="uid://ck1oigaftgil3" path="res://assets/Button.png" id="1_vxl5i"]
+[ext_resource type="Texture2D" uid="uid://mngvxt4rj2n0" path="res://assets/Button.png" id="1_vxl5i"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f0buv"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6adok"]
 texture = ExtResource("1_vxl5i")
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mrw4s"]
+texture = ExtResource("1_vxl5i")
+modulate_color = Color(1, 0.847059, 0.819608, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_io08d"]
+texture = ExtResource("1_vxl5i")
+modulate_color = Color(0.552941, 0.552941, 0.552941, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tmi0d"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kkq5s"]
+
 [node name="Button" type="Button"]
+custom_minimum_size = Vector2(0, 60)
 offset_left = 136.0
 offset_top = 146.0
 offset_right = 275.0
 offset_bottom = 177.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_styles/normal = SubResource("StyleBoxTexture_f0buv")
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_6adok")
+theme_override_styles/hover = SubResource("StyleBoxTexture_mrw4s")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_io08d")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_tmi0d")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_kkq5s")
 text = "Start"
