@@ -27,6 +27,10 @@ var isGameOver = false
 # Get the gravity from the project settings to be synced with RigidBody nodes.
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	$AnimatedSprite2D.play("idle")
+
 func _physics_process(delta):
 	if (!isGameOver):
 		print(health)
