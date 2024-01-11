@@ -54,7 +54,7 @@ func handleTimeOut():
 		warningSprite.visible = false
 		willSrikte = false
 		var x = (position.distance_to(RayCast.get_collision_point()))
-		position.y = -256#position.y - x - RayCast.target_position.y
+		position.y = RayCast.get_collision_point().y - 170.25 * 1.5#position.y - x - RayCast.target_position.y
 		lightningSprite.visible = true
 		if playerInHitBox:
 			player.lightningStrike()
