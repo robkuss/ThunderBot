@@ -1,11 +1,12 @@
-[gd_scene load_steps=16 format=3 uid="uid://dp2wrumco0isy"]
+[gd_scene load_steps=17 format=3 uid="uid://dp2wrumco0isy"]
 
-[ext_resource type="Texture2D" uid="uid://bl4j426aotuey" path="res://assets/DirtGrassTransition2.png" id="1_848o2"]
-[ext_resource type="Texture2D" uid="uid://bngtmj0iqxpli" path="res://assets/Dirt.png" id="2_fvauc"]
-[ext_resource type="Texture2D" uid="uid://bk4w5xa11joi6" path="res://assets/DirtGrassTransition.png" id="3_vimvc"]
-[ext_resource type="Texture2D" uid="uid://dnpytrqlcegri" path="res://assets/Grass 1.png" id="4_ltu0e"]
-[ext_resource type="Texture2D" uid="uid://bkq6cxegrsrx2" path="res://assets/Rock.png" id="5_le176"]
-[ext_resource type="Texture2D" uid="uid://d0bgf3khn80iv" path="res://assets/RockTransitions.png" id="6_vy7q7"]
+[ext_resource type="Texture2D" uid="uid://e5e0vid4quc3" path="res://assets/DirtGrassTransition2.png" id="1_848o2"]
+[ext_resource type="Texture2D" uid="uid://dipuk7wov057n" path="res://assets/Dirt.png" id="2_fvauc"]
+[ext_resource type="Texture2D" uid="uid://cs1ebjwcyh2fm" path="res://assets/DirtGrassTransition.png" id="3_vimvc"]
+[ext_resource type="Texture2D" uid="uid://dv2mjm3idtc30" path="res://assets/Grass 1.png" id="4_ltu0e"]
+[ext_resource type="Texture2D" uid="uid://clbgm8m2ut38f" path="res://assets/Rock.png" id="5_le176"]
+[ext_resource type="Texture2D" uid="uid://ucy8qystcae4" path="res://assets/RockTransitions.png" id="6_vy7q7"]
+[ext_resource type="PackedScene" uid="uid://cyjut45orls8m" path="res://entities/collectables/umbrella.tscn" id="7_aje2e"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ho2cb"]
 texture = ExtResource("1_848o2")
@@ -249,3 +250,6 @@ layer_0/tile_data = PackedInt32Array(65534, 65538, 1, 65535, 65538, 1, 0, 65538,
 tile_set = SubResource("TileSet_v0jh5")
 format = 2
 layer_0/tile_data = PackedInt32Array(131077, 262144, 3, 8, 262144, 3, 65553, 262144, 3, 65562, 262144, 3, 262169, 262144, 3, 262144, 262144, 2, 458755, 262144, 2, 458756, 262144, 2, 589836, 262144, 2, 589837, 262144, 2, 655374, 262144, 2, 262159, 262144, 2, 524317, 262144, 2, 524318, 262144, 2, 458782, 262144, 2, 458781, 262144, 2, 524316, 262144, 2, 524315, 262144, 2, 524314, 262144, 2, 524313, 262144, 2, 589849, 262144, 2, 589848, 262144, 2, 589847, 262144, 2, 262178, 262144, 2, 196642, 262144, 2, 196641, 262144, 2, 131105, 262144, 2, 131104, 262144, 2)
+
+[node name="umbrella" parent="." instance=ExtResource("7_aje2e")]
+position = Vector2(266, -43)
