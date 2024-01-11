@@ -6,6 +6,11 @@ func _ready():
 	$AnimatedSprite2D.play("default")
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
-	pass
+func _on_player_interaction(body):
+	if body.name == "player":
+		body.cryingCloud()
+
+
+func _on_player_exited(body):
+	if body.name == "player":
+		body.restoreHealthReducement()

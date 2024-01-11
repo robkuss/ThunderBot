@@ -1,10 +1,7 @@
-[gd_scene load_steps=3 format=3 uid="uid://bemuw8kdskie8"]
+[gd_scene load_steps=4 format=3 uid="uid://chdo1pwjhbf16"]
 
 [ext_resource type="Script" path="res://entities/player/player.gd" id="1_fvarc"]
-<<<<<<< HEAD
-=======
-[ext_resource type="Texture2D" uid="uid://5nwcv6rtr1i" path="res://assets/thunderbot_antenna_1.png" id="2_v5hf1"]
->>>>>>> dc950f362141e6633cb1965fcd6255024c748bc7
+[ext_resource type="Texture2D" uid="uid://cv0lar03ejo06" path="res://assets/thunderbot_antenna_1.png" id="2_v5hf1"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1yhr1"]
 radius = 18.0
@@ -19,7 +16,8 @@ script = ExtResource("1_fvarc")
 shape = SubResource("CapsuleShape2D_1yhr1")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-<<<<<<< HEAD
-=======
 texture = ExtResource("2_v5hf1")
->>>>>>> dc950f362141e6633cb1965fcd6255024c748bc7
+
+[node name="StunTimer" type="Timer" parent="."]
+
+[connection signal="timeout" from="StunTimer" to="." method="_on_stun_timer_timeout"]

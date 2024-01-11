@@ -7,12 +7,20 @@ const JUMP_VELOCITY = -400.0
 const MAX_HEALTH = 100
 const HEALTH_REDUCEMENT = 0.05
 const HEALTH_RECOVERY = 10
+# EFfect constants
 const UMBRELLA_DURATION = 5000
+const INCREASED_CORROSION = 0.05
+const REDUCED_SPEED = 150
+const REDUCED_JUMP_VELOCITY = -250
+const EFFECT_DURATION = 1
 
 # 0 = no umbrella, 1 = fresh umbrella, 2 = worn umbrella, 3 = broken umbrella, 4 = conductive umbrella
 var umbrella_state = 0
 var umbrella_pickup
 var health = MAX_HEALTH
+var current_health_reducement = HEALTH_REDUCEMENT
+var current_speed = SPEED
+var current_jump_velocity = JUMP_VELOCITY
 
 # Get the gravity from the project settings to be synced with RigidBody nodes.
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
@@ -20,7 +28,7 @@ var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 func _physics_process(delta):
 	# Reduce health
 	if umbrella_state == 0 or umbrella_state >= 3:
-		health -= HEALTH_REDUCEMENT
+		health -= current_health_reducement
 	else:
 		var umbrella_time_elapsed = Time.get_ticks_msec() - umbrella_pickup
 		if umbrella_time_elapsed > UMBRELLA_DURATION * 0.8:
@@ -49,22 +57,55 @@ func handle_movement(delta):
 
 	# Handle Jump.
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
+		velocity.y = current_jump_velocity
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction = Input.get_axis("ui_left", "ui_right")
 	if direction:
-		velocity.x = direction * SPEED
+		velocity.x = direction * current_speed
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity.x = move_toward(velocity.x, 0, current_speed)
 
 	move_and_slide()
+
 
 func receive_umbrella():
 	if umbrella_state == 0:
 		umbrella_state = 1
 		umbrella_pickup = Time.get_ticks_msec()
 
+
 func collect_wrench():
 	health = min(MAX_HEALTH, health + HEALTH_RECOVERY)
+
+
+func cryingCloud():
+	print("increased Corrosion")
+	current_health_reducement = INCREASED_CORROSION
+
+
+func restoreHealthReducement():
+	print("restored corrosion")
+	current_health_reducement = HEALTH_REDUCEMENT
+
+	
+func lightningCloud():
+	current_speed = 0
+	current_jump_velocity = 0
+	$SlowedTimer.start(EFFECT_DURATION)
+
+
+func sleepingCloud():
+	current_speed = REDUCED_SPEED
+	current_jump_velocity = REDUCED_JUMP_VELOCITY
+
+
+func restoreSpeed():
+	current_speed = SPEED
+	current_jump_velocity = JUMP_VELOCITY
+
+
+func _on_stun_timer_timeout():
+	current_speed = SPEED
+	current_jump_velocity = JUMP_VELOCITY
