@@ -26,6 +26,8 @@ var current_jump_velocity = JUMP_VELOCITY
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 
 func _physics_process(delta):
+	print(health)
+	
 	# Reduce health
 	if umbrella_state == 0 or umbrella_state >= 3:
 		health -= current_health_reducement
@@ -84,6 +86,7 @@ func toss_umbrella():
 
 func collect_wrench():
 	health = min(MAX_HEALTH, health + HEALTH_RECOVERY)
+	$PowerUpSound.play()
 
 
 func cryingCloud():
