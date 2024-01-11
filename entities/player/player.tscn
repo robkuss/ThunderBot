@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://chdo1pwjhbf16"]
+[gd_scene load_steps=6 format=3 uid="uid://chdo1pwjhbf16"]
 
 [ext_resource type="Script" path="res://entities/player/player.gd" id="1_fvarc"]
 [ext_resource type="Texture2D" uid="uid://cv0lar03ejo06" path="res://assets/thunderbot_antenna_1.png" id="2_v5hf1"]
 [ext_resource type="AudioStream" uid="uid://cgiem2kwyhqdq" path="res://sounds/power_up.wav" id="3_cv1sm"]
+[ext_resource type="AudioStream" uid="uid://b72vxv65rvtw1" path="res://sounds/death.wav" id="4_db657"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1yhr1"]
 radius = 18.0
@@ -23,5 +24,8 @@ texture = ExtResource("2_v5hf1")
 
 [node name="PowerUpSound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("3_cv1sm")
+
+[node name="DeathSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_db657")
 
 [connection signal="timeout" from="StunTimer" to="." method="restoreSpeed"]
