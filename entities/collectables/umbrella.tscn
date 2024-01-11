@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3 uid="uid://cyjut45orls8m"]
+
+[ext_resource type="Texture2D" uid="uid://0x8tdfcaq2iq" path="res://assets/umbrella.png" id="1_n1h28"]
+[ext_resource type="Script" path="res://entities/collectables/umbrella.gd" id="1_o1utk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_05s37"]
+atlas = ExtResource("1_n1h28")
+region = Rect2(0, 0, 92, 92)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8vkx1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_05s37")
+}],
+"loop": true,
+"name": &"1",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_say8e"]
+radius = 36.0
+
+[node name="umbrella" type="Area2D"]
+script = ExtResource("1_o1utk")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-2, 1)
+rotation = 0.785398
+sprite_frames = SubResource("SpriteFrames_8vkx1")
+animation = &"1"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 2)
+shape = SubResource("CircleShape2D_say8e")
+
+[connection signal="body_entered" from="." to="." method="_on_player_interaction"]
