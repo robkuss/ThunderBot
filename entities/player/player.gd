@@ -47,8 +47,7 @@ func _physics_process(delta):
 	
 	# Dead
 	if health <= 0:
-		#queue_free()
-		print("Robothor died")
+		die()
 	
 	handle_movement(delta)
 	
@@ -113,3 +112,8 @@ func sleepingCloud():
 func restoreSpeed():
 	current_speed = SPEED
 	current_jump_velocity = JUMP_VELOCITY
+	
+func die():
+	#queue_free()
+	$DeathSound.play()
+	print("Robothor died")
