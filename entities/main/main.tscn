@@ -14,10 +14,6 @@ z_index = 1
 position = Vector2(487, -257)
 scale = Vector2(2, 3)
 
-[node name="lightning" parent="Node2D" instance=ExtResource("2_wv1p1")]
-z_index = 1
-position = Vector2(487, -257)
-scale = Vector2(2, 3)
 
 [node name="Node2D" type="Node2D" parent="."]
 texture_filter = 1
