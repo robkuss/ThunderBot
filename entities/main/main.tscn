@@ -1,10 +1,10 @@
-[gd_scene load_steps=6 format=3 uid="uid://bkn07xoxf5871"]
+[gd_scene load_steps=6 format=3 uid="uid://c2ma2wdshq51u"]
 
 [ext_resource type="Script" path="res://entities/main/main.gd" id="1_pxdcn"]
 [ext_resource type="PackedScene" uid="uid://dp2wrumco0isy" path="res://entities/tilemap/tile_map.tscn" id="1_vq20g"]
 [ext_resource type="PackedScene" uid="uid://chdo1pwjhbf16" path="res://entities/player/player.tscn" id="2_27hof"]
 [ext_resource type="PackedScene" uid="uid://ytkv42c10utj" path="res://entities/lightning/lightning.tscn" id="2_wv1p1"]
-[ext_resource type="AudioStream" uid="uid://djtaq4smaraic" path="res://sounds/rain.wav" id="4_vv8ff"]
+[ext_resource type="AudioStream" uid="uid://i5awgx4sys3f" path="res://sounds/rain.wav" id="4_vv8ff"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_pxdcn")
@@ -14,10 +14,20 @@ z_index = 1
 position = Vector2(487, -257)
 scale = Vector2(2, 3)
 
-[node name="TileMap" parent="." instance=ExtResource("1_vq20g")]
+[node name="lightning" parent="Node2D" instance=ExtResource("2_wv1p1")]
+z_index = 1
+position = Vector2(487, -257)
+scale = Vector2(2, 3)
 
-[node name="player" parent="." instance=ExtResource("2_27hof")]
+[node name="Node2D" type="Node2D" parent="."]
+texture_filter = 1
+scale = Vector2(4, 4)
+
+[node name="TileMap" parent="Node2D" instance=ExtResource("1_vq20g")]
+
+[node name="player" parent="Node2D" instance=ExtResource("2_27hof")]
 position = Vector2(22, -30)
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+scale = Vector2(4, 4)
 stream = ExtResource("4_vv8ff")

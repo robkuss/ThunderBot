@@ -1,0 +1,218 @@
+[gd_scene load_steps=8 format=3 uid="uid://smvun0cmhuw8"]
+
+[ext_resource type="Texture2D" uid="uid://bbd6cs5onjl5" path="res://assets/MenuBackGround.png" id="1_30gfq"]
+[ext_resource type="Texture2D" uid="uid://bvxp01mx4e8q4" path="res://assets/Background.png" id="1_k4pbg"]
+[ext_resource type="Texture2D" uid="uid://cobkjnt0qorq1" path="res://assets/Chain.png" id="2_fvoew"]
+[ext_resource type="PackedScene" uid="uid://cv2lbvep5sn6u" path="res://levels/mainMenu/button.tscn" id="2_tuv5m"]
+[ext_resource type="Script" path="res://levels/mainMenu/startButton.gd" id="4_lynjd"]
+[ext_resource type="Script" path="res://levels/mainMenu/creditButton.gd" id="5_nv5og"]
+[ext_resource type="Script" path="res://levels/mainMenu/quitButton.gd" id="6_4tslk"]
+
+[node name="mainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1411.0
+offset_bottom = -953.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.5, 1.5)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_right = 421.0
+offset_bottom = 292.0
+scale = Vector2(2.5, 2.5)
+theme_override_constants/separation = 0
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_k4pbg")
+
+[node name="TextureRect2" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_k4pbg")
+
+[node name="TextureRect3" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_k4pbg")
+
+[node name="menu" type="CenterContainer" parent="."]
+layout_mode = 2
+offset_left = 448.0
+offset_top = 40.0
+offset_right = 832.0
+offset_bottom = 616.0
+
+[node name="MenuBG" type="TextureRect" parent="menu"]
+custom_minimum_size = Vector2(384, 576)
+layout_mode = 2
+texture = ExtResource("1_30gfq")
+
+[node name="Title" type="Label" parent="menu/MenuBG"]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 9.0
+offset_right = 375.0
+offset_bottom = 63.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 32
+text = "Main Menu"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="menu/MenuBG"]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 63.0
+offset_right = 375.0
+offset_bottom = 567.0
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="ButtonContainer" type="VBoxContainer" parent="menu/MenuBG/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="StartButtonControl" type="Control" parent="menu/MenuBG/MarginContainer/ButtonContainer"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+
+[node name="Chain" type="TextureRect" parent="menu/MenuBG/MarginContainer/ButtonContainer/StartButtonControl"]
+layout_mode = 0
+offset_left = -11.0
+offset_top = -40.0
+offset_right = 29.0
+offset_bottom = 5.0
+texture = ExtResource("2_fvoew")
+
+[node name="Chain2" type="TextureRect" parent="menu/MenuBG/MarginContainer/ButtonContainer/StartButtonControl"]
+layout_mode = 0
+offset_left = 255.0
+offset_top = -40.0
+offset_right = 295.0
+offset_bottom = 9.0
+texture = ExtResource("2_fvoew")
+
+[node name="Container" type="MarginContainer" parent="menu/MenuBG/MarginContainer/ButtonContainer/StartButtonControl"]
+layout_mode = 0
+offset_right = 286.0
+offset_bottom = 70.0
+rotation = 0.0523599
+pivot_offset = Vector2(143, 35)
+
+[node name="ColorRect" type="ColorRect" parent="menu/MenuBG/MarginContainer/ButtonContainer/StartButtonControl/Container"]
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="menu/MenuBG/MarginContainer/ButtonContainer/StartButtonControl/Container"]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="StartButton" parent="menu/MenuBG/MarginContainer/ButtonContainer/StartButtonControl/Container/MarginContainer" instance=ExtResource("2_tuv5m")]
+layout_mode = 2
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+script = ExtResource("4_lynjd")
+
+[node name="CreditButtonControl" type="Control" parent="menu/MenuBG/MarginContainer/ButtonContainer"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+
+[node name="Chain" type="TextureRect" parent="menu/MenuBG/MarginContainer/ButtonContainer/CreditButtonControl"]
+layout_mode = 0
+offset_left = -12.0
+offset_top = -39.0
+offset_right = 28.0
+offset_bottom = 6.0
+texture = ExtResource("2_fvoew")
+
+[node name="Chain2" type="TextureRect" parent="menu/MenuBG/MarginContainer/ButtonContainer/CreditButtonControl"]
+layout_mode = 0
+offset_left = 256.0
+offset_top = -25.0
+offset_right = 296.0
+offset_bottom = 20.0
+texture = ExtResource("2_fvoew")
+
+[node name="Container" type="MarginContainer" parent="menu/MenuBG/MarginContainer/ButtonContainer/CreditButtonControl"]
+layout_mode = 0
+offset_right = 286.0
+offset_bottom = 70.0
+rotation = -0.0349066
+pivot_offset = Vector2(143, 35)
+
+[node name="ColorRect" type="ColorRect" parent="menu/MenuBG/MarginContainer/ButtonContainer/CreditButtonControl/Container"]
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="menu/MenuBG/MarginContainer/ButtonContainer/CreditButtonControl/Container"]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="CreditButton" parent="menu/MenuBG/MarginContainer/ButtonContainer/CreditButtonControl/Container/MarginContainer" instance=ExtResource("2_tuv5m")]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Credits"
+script = ExtResource("5_nv5og")
+
+[node name="QuitButtonControl" type="Control" parent="menu/MenuBG/MarginContainer/ButtonContainer"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+
+[node name="Chain" type="TextureRect" parent="menu/MenuBG/MarginContainer/ButtonContainer/QuitButtonControl"]
+layout_mode = 0
+offset_left = -11.0
+offset_top = -28.0
+offset_right = 29.0
+offset_bottom = 17.0
+texture = ExtResource("2_fvoew")
+
+[node name="Chain2" type="TextureRect" parent="menu/MenuBG/MarginContainer/ButtonContainer/QuitButtonControl"]
+layout_mode = 0
+offset_left = 257.0
+offset_top = -37.0
+offset_right = 297.0
+offset_bottom = 8.0
+texture = ExtResource("2_fvoew")
+
+[node name="Container" type="MarginContainer" parent="menu/MenuBG/MarginContainer/ButtonContainer/QuitButtonControl"]
+layout_mode = 0
+offset_right = 286.0
+offset_bottom = 70.0
+rotation = 0.0174533
+pivot_offset = Vector2(143, 35)
+
+[node name="ColorRect" type="ColorRect" parent="menu/MenuBG/MarginContainer/ButtonContainer/QuitButtonControl/Container"]
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="menu/MenuBG/MarginContainer/ButtonContainer/QuitButtonControl/Container"]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="QuitButton" parent="menu/MenuBG/MarginContainer/ButtonContainer/QuitButtonControl/Container/MarginContainer" instance=ExtResource("2_tuv5m")]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Quit
+"
+script = ExtResource("6_4tslk")
+
+[connection signal="button_up" from="menu/MenuBG/MarginContainer/ButtonContainer/StartButtonControl/Container/MarginContainer/StartButton" to="menu/MenuBG/MarginContainer/ButtonContainer/StartButtonControl/Container/MarginContainer/StartButton" method="_on_button_up"]
+[connection signal="button_up" from="menu/MenuBG/MarginContainer/ButtonContainer/CreditButtonControl/Container/MarginContainer/CreditButton" to="menu/MenuBG/MarginContainer/ButtonContainer/CreditButtonControl/Container/MarginContainer/CreditButton" method="_on_button_up"]
+[connection signal="button_up" from="menu/MenuBG/MarginContainer/ButtonContainer/QuitButtonControl/Container/MarginContainer/QuitButton" to="menu/MenuBG/MarginContainer/ButtonContainer/QuitButtonControl/Container/MarginContainer/QuitButton" method="_on_button_up"]
