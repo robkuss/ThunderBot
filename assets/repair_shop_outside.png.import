@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ck1oigaftgil3"
-path="res://.godot/imported/Button.png-f23882371519fec7c9257cf625f94c3d.ctex"
+uid="uid://ce74geyyeif4n"
+path="res://.godot/imported/repair_shop_outside.png-d49aa9250a21a2a8e781f8458bd239b8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Button.png"
-dest_files=["res://.godot/imported/Button.png-f23882371519fec7c9257cf625f94c3d.ctex"]
+source_file="res://assets/repair_shop_outside.png"
+dest_files=["res://.godot/imported/repair_shop_outside.png-d49aa9250a21a2a8e781f8458bd239b8.ctex"]
 
 [params]
 

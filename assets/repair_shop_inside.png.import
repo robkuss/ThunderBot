@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bmjtvgdyklu3v"
-path="res://.godot/imported/ItemStatsBackground.png-e9bef18a23798c49f909ef1cf6e9a649.ctex"
+uid="uid://pg3ufauej25s"
+path="res://.godot/imported/repair_shop_inside.png-4a0ae9faf69a846507e3180c317c8c99.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ItemStatsBackground.png"
-dest_files=["res://.godot/imported/ItemStatsBackground.png-e9bef18a23798c49f909ef1cf6e9a649.ctex"]
+source_file="res://assets/repair_shop_inside.png"
+dest_files=["res://.godot/imported/repair_shop_inside.png-4a0ae9faf69a846507e3180c317c8c99.ctex"]
 
 [params]
 
