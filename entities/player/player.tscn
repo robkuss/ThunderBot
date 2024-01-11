@@ -1,10 +1,10 @@
 [gd_scene load_steps=14 format=3 uid="uid://chdo1pwjhbf16"]
 
 [ext_resource type="Script" path="res://entities/player/player.gd" id="1_fvarc"]
-[ext_resource type="AudioStream" uid="uid://k3wxmk1tfjqu" path="res://sounds/power_up.wav" id="3_cv1sm"]
-[ext_resource type="AudioStream" uid="uid://v6ruoowl1th2" path="res://sounds/death.wav" id="4_db657"]
-[ext_resource type="Texture2D" uid="uid://c708nxlxjqfgy" path="res://assets/thunderbot_idle_animation.png" id="4_s0oel"]
-[ext_resource type="Texture2D" uid="uid://cswm6gpsfr03j" path="res://assets/umbrella.png" id="5_d23jm"]
+[ext_resource type="AudioStream" uid="uid://b7c8wpey7tpsw" path="res://sounds/power_up.wav" id="3_cv1sm"]
+[ext_resource type="AudioStream" uid="uid://d3rv27mx5itrg" path="res://sounds/death.wav" id="4_db657"]
+[ext_resource type="Texture2D" uid="uid://bhds7lotu11p1" path="res://assets/thunderbot_idle_animation.png" id="4_s0oel"]
+[ext_resource type="Texture2D" uid="uid://crhywrj6nxdir" path="res://assets/umbrella.png" id="5_d23jm"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1yhr1"]
 radius = 18.0

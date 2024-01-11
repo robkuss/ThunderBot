@@ -13,8 +13,12 @@ var onCooldown: bool = false
 var playerHasUmbrella: bool = true
 var duration: float = 0.2
 
+var playerInHitBox: bool = false
+
 var lightningSprite: Sprite2D
 var warningSprite: Sprite2D
+
+signal _hit_by_lightning
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -23,6 +27,7 @@ func _ready():
 	lightningSprite = $lightning_sprite
 	RayCast = $Area2D/CollisionShape2D/RayCast2D
 	timer = $Timer
+	_hit_by_lightning.connect(player.lightningStrike)
 	RayCast.add_exception(player)
 	timer.timeout.connect(handleTimeOut)
 	timer.start(5.0)
@@ -30,8 +35,11 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	print(timer.time_left)
-		
+	#print(timer.time_left)
+	position = player.position
+	playerHasUmbrella = true if player.umbrella_state == 3 else false
+	print(playerHasUmbrella)
+	print(player.umbrella_state)
 	if canStrike && !followsPlayer:
 		if randi_range(0, 10) == 1:
 			canStrike = false
@@ -48,6 +56,8 @@ func handleTimeOut():
 		var x = (position.distance_to(RayCast.get_collision_point()))
 		position.y = -256#position.y - x - RayCast.target_position.y
 		lightningSprite.visible = true
+		if playerInHitBox:
+			player.lightningStrike()
 		timer.start(duration)
 		onCooldown = true
 		
@@ -74,3 +84,17 @@ func lightningPrep():
 	timer.start(lightningWarning)
 	warningSprite.visible = true
 	followsPlayer = true
+
+
+func _on_area_2d_body_entered(body):
+	if body is CharacterBody2D:
+		playerInHitBox = true
+		#_hit_by_lightning.emit()
+		print("drin")
+		#player.lightningStrike()
+
+
+func _on_area_2d_body_exited(body):
+	if body is CharacterBody2D:
+		playerInHitBox = false
+		print("raus")

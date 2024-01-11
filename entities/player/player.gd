@@ -15,8 +15,8 @@ const REDUCED_JUMP_VELOCITY = -250
 const EFFECT_DURATION = 1
 
 # -1 = no umbrella, 0 = umbrella, 1 = worn umbrella, 2 = broken umbrella, 3 = conductive umbrella
-var umbrella_state = -1
-var umbrella_pickup
+var umbrella_state = 3
+var umbrella_pickup = 0
 var health = MAX_HEALTH
 var current_health_reducement = HEALTH_REDUCEMENT
 var current_speed = SPEED
@@ -36,7 +36,7 @@ func _ready():
 var rng = RandomNumberGenerator.new()
 func _physics_process(delta):
 	if (!isGameOver):
-		print(health)
+		pass#print(health)
 	
 	# Reduce health
 	if umbrella_state == -1 or umbrella_state >= 2:
@@ -123,6 +123,14 @@ func lightningCloud():
 func sleepingCloud():
 	current_speed = REDUCED_SPEED
 	current_jump_velocity = REDUCED_JUMP_VELOCITY
+	
+func lightningStrike():
+	current_speed = 0
+	current_jump_velocity = 0
+	$StunTimer.start((EFFECT_DURATION))
+	health -= 15.0
+	umbrella_state = -1
+	
 
 
 func restoreSpeed():
