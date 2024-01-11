@@ -1,6 +1,7 @@
-[gd_scene load_steps=11 format=3 uid="uid://bwftbupmvx1ch"]
+[gd_scene load_steps=12 format=3 uid="uid://bwftbupmvx1ch"]
 
 [ext_resource type="Texture2D" uid="uid://0mdrghk416pc" path="res://assets/lightning_warning.png" id="1_pwrk5"]
+[ext_resource type="AudioStream" uid="uid://obx8mejerdyv" path="res://sounds/lightning_warning.wav" id="2_u7xf3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nq0v7"]
 atlas = ExtResource("1_pwrk5")
@@ -72,3 +73,6 @@ animations = [{
 sprite_frames = SubResource("SpriteFrames_kwbvx")
 frame = 1
 frame_progress = 0.72517
+
+[node name="LightningWarningSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_u7xf3")
