@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://cyjut45orls8m"]
 
-[ext_resource type="Texture2D" uid="uid://0x8tdfcaq2iq" path="res://assets/umbrella.png" id="1_n1h28"]
+[ext_resource type="Texture2D" uid="uid://cs5a14u2rtw27" path="res://assets/umbrella.png" id="1_n1h28"]
 [ext_resource type="Script" path="res://entities/collectables/umbrella.gd" id="1_o1utk"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_05s37"]
