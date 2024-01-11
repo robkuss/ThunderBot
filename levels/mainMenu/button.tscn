@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://cv2lbvep5sn6u"]
+
+[ext_resource type="Texture2D" uid="uid://ck1oigaftgil3" path="res://assets/Button.png" id="1_vxl5i"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f0buv"]
+texture = ExtResource("1_vxl5i")
+
+[node name="Button" type="Button"]
+offset_left = 136.0
+offset_top = 146.0
+offset_right = 275.0
+offset_bottom = 177.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_f0buv")
+text = "Start"

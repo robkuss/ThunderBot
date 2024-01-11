@@ -1,0 +1,132 @@
+[gd_scene load_steps=3 format=3 uid="uid://smvun0cmhuw8"]
+
+[ext_resource type="Texture2D" uid="uid://bt1umkck5pvq6" path="res://assets/MenuBackGround.png" id="1_30gfq"]
+[ext_resource type="PackedScene" uid="uid://cv2lbvep5sn6u" path="res://levels/mainMenu/button.tscn" id="2_tuv5m"]
+
+[node name="mainMenu" type="CenterContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Menu" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(384, 576)
+layout_mode = 2
+texture = ExtResource("1_30gfq")
+
+[node name="Title" type="Label" parent="Menu"]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 9.0
+offset_right = 375.0
+offset_bottom = 63.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 32
+text = "Main Menu"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="Menu"]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 63.0
+offset_right = 375.0
+offset_bottom = 567.0
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="ButtonContainer" type="VBoxContainer" parent="Menu/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="StartButtonControl" type="Control" parent="Menu/MarginContainer/ButtonContainer"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+
+[node name="Container" type="MarginContainer" parent="Menu/MarginContainer/ButtonContainer/StartButtonControl"]
+layout_mode = 0
+offset_right = 286.0
+offset_bottom = 70.0
+rotation = 0.0523599
+pivot_offset = Vector2(143, 35)
+
+[node name="ColorRect" type="ColorRect" parent="Menu/MarginContainer/ButtonContainer/StartButtonControl/Container"]
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="Menu/MarginContainer/ButtonContainer/StartButtonControl/Container"]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="StartButton" parent="Menu/MarginContainer/ButtonContainer/StartButtonControl/Container/MarginContainer" instance=ExtResource("2_tuv5m")]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+
+[node name="CreditButtonControl" type="Control" parent="Menu/MarginContainer/ButtonContainer"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+
+[node name="Container" type="MarginContainer" parent="Menu/MarginContainer/ButtonContainer/CreditButtonControl"]
+layout_mode = 0
+offset_right = 286.0
+offset_bottom = 70.0
+rotation = -0.0349066
+pivot_offset = Vector2(143, 35)
+
+[node name="ColorRect" type="ColorRect" parent="Menu/MarginContainer/ButtonContainer/CreditButtonControl/Container"]
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="Menu/MarginContainer/ButtonContainer/CreditButtonControl/Container"]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="CreditButton" parent="Menu/MarginContainer/ButtonContainer/CreditButtonControl/Container/MarginContainer" instance=ExtResource("2_tuv5m")]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Credits"
+
+[node name="QuitButtonControl" type="Control" parent="Menu/MarginContainer/ButtonContainer"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+
+[node name="Container" type="MarginContainer" parent="Menu/MarginContainer/ButtonContainer/QuitButtonControl"]
+layout_mode = 0
+offset_right = 286.0
+offset_bottom = 70.0
+rotation = 0.0174533
+pivot_offset = Vector2(143, 35)
+
+[node name="ColorRect" type="ColorRect" parent="Menu/MarginContainer/ButtonContainer/QuitButtonControl/Container"]
+layout_mode = 2
+color = Color(0, 0, 0, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="Menu/MarginContainer/ButtonContainer/QuitButtonControl/Container"]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="QuitButton" parent="Menu/MarginContainer/ButtonContainer/QuitButtonControl/Container/MarginContainer" instance=ExtResource("2_tuv5m")]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Quit
+"
