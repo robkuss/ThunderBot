@@ -22,7 +22,8 @@ func _physics_process(delta):
 	# Dead
 	if health <= 0:
 		#queue_free()
-		print("Robothor died")
+		#print("Robothor died")
+		pass
 	
 	handle_movement(delta)
 	

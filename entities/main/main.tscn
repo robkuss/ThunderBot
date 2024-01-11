@@ -8,7 +8,8 @@
 
 [node name="Node2D" parent="." instance=ExtResource("1_jtrra")]
 z_index = 1
-position = Vector2(145, -58)
+position = Vector2(37, -26)
+scale = Vector2(3, 3)
 
 [node name="TileMap" parent="." instance=ExtResource("1_vq20g")]
 

@@ -9,6 +9,7 @@ uniform float speed = 0.5;
 
 uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_nearest;
 uniform float amount = 1.0;
+uniform float limit = 0.5;
  
 
 float hash12(vec2 x) {
@@ -54,6 +55,6 @@ void fragment() {
 	//color.r = color.r > 0.5 ? color.r : 0.0;
 	//color.g = color.g > 0.5 ? color.g : 0.0; 
 	//color.b = color.b > 0.5 ? color.b : 0.0;
-	color = step(vec3(0.5, 0.5, 0.5), color);
+	color = step(vec3(limit, limit, limit), color);
     COLOR = test_screen + vec4(color, 1.0) * 2.0;
 }
