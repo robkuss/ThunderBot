@@ -10,11 +10,14 @@ shader_parameter/amp_start = 0.5
 shader_parameter/amp_coeff = 0.5
 shader_parameter/freq_coeff = 1.5
 shader_parameter/speed = 0.5
+shader_parameter/amount = 32.0
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_byys8"]
 
-[node name="lightning" type="Sprite2D"]
+[node name="lightning" type="Node2D"]
+
+[node name="lightning_sprite" type="Sprite2D" parent="."]
 material = SubResource("ShaderMaterial_bnriw")
-position = Vector2(145.313, 54)
-scale = Vector2(173.375, 239)
+position = Vector2(49.5, 34.875)
+scale = Vector2(97, 170.25)
 texture = SubResource("CanvasTexture_byys8")

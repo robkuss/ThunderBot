@@ -8,7 +8,8 @@ uniform float freq_coeff = 2.0;
 uniform float speed = 0.5;
 
 uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_nearest;
-
+uniform float amount = 1.0;
+ 
 
 float hash12(vec2 x) {
     return fract(cos(mod(dot(x, vec2(13.9898, 8.141)), 3.14)) * 43758.5453);
@@ -44,9 +45,15 @@ float fbm(vec2 uv, int octaves) {
 void fragment() {
 	//float blink_freq = 0.0001;
     vec2 uv = 2.0 * UV - 1.0;
+	vec2 grid_uv = round(UV * float(amount)) / float(amount);
+	uv = uv + grid_uv;
 	vec4 test_screen = textureLod(screen_texture, SCREEN_UV, 0.0);
     uv += 2.0 * fbm(uv + TIME * speed, octave_count) - 1.0;
     float dist = abs(uv.x);
     vec3 color = effect_color * mix(0.0, 0.05, hash12(vec2(TIME))) / dist;
+	//color.r = color.r > 0.5 ? color.r : 0.0;
+	//color.g = color.g > 0.5 ? color.g : 0.0; 
+	//color.b = color.b > 0.5 ? color.b : 0.0;
+	color = step(vec3(0.5, 0.5, 0.5), color);
     COLOR = test_screen + vec4(color, 1.0) * 2.0;
 }
