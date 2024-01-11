@@ -1,0 +1,74 @@
+[gd_scene load_steps=11 format=3 uid="uid://bwftbupmvx1ch"]
+
+[ext_resource type="Texture2D" uid="uid://0mdrghk416pc" path="res://assets/lightning_warning.png" id="1_pwrk5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nq0v7"]
+atlas = ExtResource("1_pwrk5")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h2am8"]
+atlas = ExtResource("1_pwrk5")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2nh15"]
+atlas = ExtResource("1_pwrk5")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4nx0w"]
+atlas = ExtResource("1_pwrk5")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sdice"]
+atlas = ExtResource("1_pwrk5")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qr0jw"]
+atlas = ExtResource("1_pwrk5")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2gq61"]
+atlas = ExtResource("1_pwrk5")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qnsre"]
+atlas = ExtResource("1_pwrk5")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kwbvx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nq0v7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h2am8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2nh15")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4nx0w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sdice")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qr0jw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2gq61")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qnsre")
+}],
+"loop": true,
+"name": &"default",
+"speed": 20.0
+}]
+
+[node name="lightning_warning" type="Node2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_kwbvx")
+frame = 1
+frame_progress = 0.72517
