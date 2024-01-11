@@ -14,8 +14,8 @@ const REDUCED_SPEED = 150
 const REDUCED_JUMP_VELOCITY = -250
 const EFFECT_DURATION = 1
 
-# 0 = no umbrella, 1 = fresh umbrella, 2 = worn umbrella, 3 = broken umbrella, 4 = conductive umbrella
-var umbrella_state = 0
+# -1 = no umbrella, 0 = umbrella, 1 = worn umbrella, 2 = broken umbrella, 3 = conductive umbrella
+var umbrella_state = -1
 var umbrella_pickup
 var health = MAX_HEALTH
 var current_health_reducement = HEALTH_REDUCEMENT
@@ -24,6 +24,8 @@ var current_jump_velocity = JUMP_VELOCITY
 
 var isGameOver = false
 
+var umbrella_sprite = [Rect2(16,16,64,64),Rect2(102,0,76,96),Rect2(194,0,76,96)]
+
 # Get the gravity from the project settings to be synced with RigidBody nodes.
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 
@@ -31,32 +33,35 @@ var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 func _ready():
 	$AnimatedSprite2D.play("idle")
 
+var rng = RandomNumberGenerator.new()
 func _physics_process(delta):
 	if (!isGameOver):
 		print(health)
 	
 	# Reduce health
-	if umbrella_state == 0 or umbrella_state >= 3:
+	if umbrella_state == -1 or umbrella_state >= 2:
 		health -= current_health_reducement
 	else:
 		var umbrella_time_elapsed = Time.get_ticks_msec() - umbrella_pickup
 		if umbrella_time_elapsed > UMBRELLA_DURATION * 0.8:
 			#change from fresh umbrella to worn umbrella
-			if umbrella_state == 1:
-				umbrella_state = 2
+			if umbrella_state == 0:
+				umbrella_state = 1
 			#change to broken umbrella
 			elif umbrella_time_elapsed > UMBRELLA_DURATION:
 				#change to conductive umbrella if another second has passed
 				if umbrella_time_elapsed > UMBRELLA_DURATION + 1000:
-					umbrella_state = 4
-				else:
 					umbrella_state = 3
+				else:
+					umbrella_state = 2
 	
 	# Dead
 	if health <= 0 && !isGameOver:
 		die()
 	
 	handle_movement(delta)
+	
+	$AnimatedSprite2D/Umbrella.region_rect = umbrella_sprite[rng.randi_range(0,2)]
 	
 func handle_movement(delta):
 	# Add the gravity.
@@ -66,7 +71,7 @@ func handle_movement(delta):
 	# Handle Jump.
 	if Input.is_action_just_pressed("ui_accept"):
 		#trying to jump while holding a broken umbrella will get rid of the umbrella instead
-		if umbrella_state >= 3:
+		if umbrella_state >= 2:
 			toss_umbrella()
 		elif is_on_floor():
 			velocity.y = current_jump_velocity
@@ -76,6 +81,11 @@ func handle_movement(delta):
 	var direction = Input.get_axis("ui_left", "ui_right")
 	if direction:
 		velocity.x = direction * current_speed
+		if is_on_floor():
+			if Input.is_action_pressed("ui_left"):
+				$AnimatedSprite2D.flip_h = true
+			elif Input.is_action_pressed("ui_right"):
+				$AnimatedSprite2D.flip_h = false
 	else:
 		velocity.x = move_toward(velocity.x, 0, current_speed)
 
@@ -83,8 +93,8 @@ func handle_movement(delta):
 
 
 func receive_umbrella():
-	if umbrella_state == 0:
-		umbrella_state = 1
+	if umbrella_state == -1:
+		umbrella_state = 0
 		umbrella_pickup = Time.get_ticks_msec()
 
 func toss_umbrella():
