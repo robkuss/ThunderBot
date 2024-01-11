@@ -56,8 +56,12 @@ func handle_movement(delta):
 		velocity.y += gravity * delta
 
 	# Handle Jump.
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		velocity.y = current_jump_velocity
+	if Input.is_action_just_pressed("ui_accept"):
+		#trying to jump while holding a broken umbrella will get rid of the umbrella instead
+		if umbrella_state >= 3:
+			toss_umbrella()
+		elif is_on_floor():
+			velocity.y = JUMP_VELOCITY
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
@@ -75,6 +79,8 @@ func receive_umbrella():
 		umbrella_state = 1
 		umbrella_pickup = Time.get_ticks_msec()
 
+func toss_umbrella():
+	umbrella_state = 0
 
 func collect_wrench():
 	health = min(MAX_HEALTH, health + HEALTH_RECOVERY)
