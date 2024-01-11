@@ -47,6 +47,7 @@ func _physics_process(delta):
 			#change from fresh umbrella to worn umbrella
 			if umbrella_state == 1:
 				umbrella_state = 2
+				$AnimatedSprite2D/Umbrella.region_rect = umbrella_sprite[2]
 			#change to broken umbrella
 			elif umbrella_time_elapsed > UMBRELLA_DURATION:
 				#change to conductive umbrella if another second has passed
@@ -54,6 +55,7 @@ func _physics_process(delta):
 					umbrella_state = 4
 				else:
 					umbrella_state = 3
+				$AnimatedSprite2D/Umbrella.region_rect = umbrella_sprite[3]
 	
 	# Dead
 	if health <= 0 && !isGameOver:
@@ -92,12 +94,14 @@ func handle_movement(delta):
 func receive_umbrella():
 	if umbrella_state == 0:
 		umbrella_state = 1
+		$AnimatedSprite2D/Umbrella.region_rect = umbrella_sprite[1]
 		umbrella_pickup_time = Time.get_ticks_msec()
 		return true
 	return false
 
 func toss_umbrella():
 	umbrella_state = 0
+	$AnimatedSprite2D/Umbrella.region_rect = umbrella_sprite[0]
 
 func collect_wrench():
 	health = min(MAX_HEALTH, health + HEALTH_RECOVERY)
