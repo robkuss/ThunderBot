@@ -1,11 +1,11 @@
 [gd_scene load_steps=16 format=3 uid="uid://dp2wrumco0isy"]
 
-[ext_resource type="Texture2D" uid="uid://dh6eyi6ta5ecu" path="res://assets/DirtGrassTransition2.png" id="1_848o2"]
-[ext_resource type="Texture2D" uid="uid://bp707wsy122ty" path="res://assets/Dirt.png" id="2_fvauc"]
-[ext_resource type="Texture2D" uid="uid://6oqhvpcjhq7o" path="res://assets/DirtGrassTransition.png" id="3_vimvc"]
-[ext_resource type="Texture2D" uid="uid://70wge6mlf6gi" path="res://assets/Grass 1.png" id="4_ltu0e"]
-[ext_resource type="Texture2D" uid="uid://c1gtqpm4csjgy" path="res://assets/Rock.png" id="5_le176"]
-[ext_resource type="Texture2D" uid="uid://cpgiip22n30ls" path="res://assets/RockTransitions.png" id="6_vy7q7"]
+[ext_resource type="Texture2D" uid="uid://bl4j426aotuey" path="res://assets/DirtGrassTransition2.png" id="1_848o2"]
+[ext_resource type="Texture2D" uid="uid://bngtmj0iqxpli" path="res://assets/Dirt.png" id="2_fvauc"]
+[ext_resource type="Texture2D" uid="uid://bk4w5xa11joi6" path="res://assets/DirtGrassTransition.png" id="3_vimvc"]
+[ext_resource type="Texture2D" uid="uid://dnpytrqlcegri" path="res://assets/Grass 1.png" id="4_ltu0e"]
+[ext_resource type="Texture2D" uid="uid://bkq6cxegrsrx2" path="res://assets/Rock.png" id="5_le176"]
+[ext_resource type="Texture2D" uid="uid://d0bgf3khn80iv" path="res://assets/RockTransitions.png" id="6_vy7q7"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ho2cb"]
 texture = ExtResource("1_848o2")
