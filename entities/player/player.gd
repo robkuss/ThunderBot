@@ -22,11 +22,18 @@ var current_health_reducement = HEALTH_REDUCEMENT
 var current_speed = SPEED
 var current_jump_velocity = JUMP_VELOCITY
 
+var isGameOver = false
+
 # Get the gravity from the project settings to be synced with RigidBody nodes.
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	$AnimatedSprite2D.play("idle")
+
 func _physics_process(delta):
-	print(health)
+	if (!isGameOver):
+		print(health)
 	
 	# Reduce health
 	if umbrella_state == 0 or umbrella_state >= 3:
@@ -46,7 +53,7 @@ func _physics_process(delta):
 					umbrella_state = 3
 	
 	# Dead
-	if health <= 0:
+	if health <= 0 && !isGameOver:
 		die()
 	
 	handle_movement(delta)
@@ -62,7 +69,7 @@ func handle_movement(delta):
 		if umbrella_state >= 3:
 			toss_umbrella()
 		elif is_on_floor():
-			velocity.y = JUMP_VELOCITY
+			velocity.y = current_jump_velocity
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
@@ -115,5 +122,6 @@ func restoreSpeed():
 	
 func die():
 	#queue_free()
+	isGameOver = true
 	$DeathSound.play()
 	print("Robothor died")
