@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 # Physics constants
 const SPEED = 300.0
-const JUMP_VELOCITY = -400.0
+const JUMP_VELOCITY = -500.0
 # Health constants
 const MAX_HEALTH = 100
 const HEALTH_REDUCEMENT = 0.05
@@ -11,7 +11,7 @@ const HEALTH_RECOVERY = 10
 const UMBRELLA_DURATION = 5000
 const INCREASED_CORROSION = 0.05
 const REDUCED_SPEED = 150
-const REDUCED_JUMP_VELOCITY = -250
+const REDUCED_JUMP_VELOCITY = -300
 const EFFECT_DURATION = 1
 
 # 0 = no umbrella, 1 = umbrella, 2 = worn umbrella, 3 = broken umbrella, 4 = conductive umbrella
