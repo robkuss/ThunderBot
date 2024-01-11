@@ -93,7 +93,7 @@ func restoreHealthReducement():
 func lightningCloud():
 	current_speed = 0
 	current_jump_velocity = 0
-	$SlowedTimer.start(EFFECT_DURATION)
+	$StunTimer.start(EFFECT_DURATION)
 
 
 func sleepingCloud():
