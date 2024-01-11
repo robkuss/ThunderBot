@@ -36,7 +36,6 @@ func _ready():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	#print(timer.time_left)
-	position = player.position
 	playerHasUmbrella = true if player.umbrella_state == 3 else false
 	print(playerHasUmbrella)
 	print(player.umbrella_state)
@@ -52,6 +51,7 @@ func handleTimeOut():
 	
 	if willSrikte:
 		#print("got here")
+		warningSprite.visible = false
 		willSrikte = false
 		var x = (position.distance_to(RayCast.get_collision_point()))
 		position.y = -256#position.y - x - RayCast.target_position.y
@@ -72,7 +72,7 @@ func handleTimeOut():
 	
 	elif followsPlayer:
 		followsPlayer = false
-		warningSprite.visible = false
+		#warningSprite.visible = false
 		willSrikte = true
 		timer.start(lightningTimeToStrike)
 		

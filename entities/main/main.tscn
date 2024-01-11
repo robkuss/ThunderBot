@@ -1,11 +1,10 @@
-[gd_scene load_steps=8 format=3 uid="uid://cmk1wt03b00es"]
+[gd_scene load_steps=7 format=3 uid="uid://cmk1wt03b00es"]
 
 [ext_resource type="Script" path="res://entities/main/main.gd" id="1_pxdcn"]
 [ext_resource type="PackedScene" uid="uid://dp2wrumco0isy" path="res://entities/tilemap/tile_map.tscn" id="1_vq20g"]
 [ext_resource type="PackedScene" uid="uid://ytkv42c10utj" path="res://entities/lightning/lightning.tscn" id="2_4of7d"]
 [ext_resource type="PackedScene" uid="uid://chdo1pwjhbf16" path="res://entities/player/player.tscn" id="2_27hof"]
 [ext_resource type="Texture2D" uid="uid://ddooga8idbjks" path="res://assets/sky.png" id="2_lk3kv"]
-[ext_resource type="Texture2D" uid="uid://umw3brdwb8p7" path="res://assets/BackgroundFloor.png" id="3_an4jb"]
 [ext_resource type="AudioStream" uid="uid://8dwr3f6hruh2" path="res://sounds/rain.wav" id="4_vv8ff"]
 
 [node name="Main" type="Node"]
@@ -22,17 +21,9 @@ scale = Vector2(2, 3)
 motion_scale = Vector2(0, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Sky"]
-scale = Vector2(8, 8)
+scale = Vector2(2, 2)
 texture = ExtResource("2_lk3kv")
 centered = false
-
-[node name="Floor" type="ParallaxLayer" parent="ParallaxBackground"]
-texture_filter = 1
-scale = Vector2(5.8, 5.8)
-motion_mirroring = Vector2(270, 0)
-
-[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Floor"]
-texture = ExtResource("3_an4jb")
 
 [node name="RainSound" type="AudioStreamPlayer2D" parent="."]
 scale = Vector2(4, 4)
