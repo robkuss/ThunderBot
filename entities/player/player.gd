@@ -5,10 +5,13 @@ const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
 # Health constants
 const MAX_HEALTH = 100
-const HEALTH_REDUCEMENT = 0.5
+const HEALTH_REDUCEMENT = 0.05
 const HEALTH_RECOVERY = 10
+const UMBRELLA_DURATION = 5000
 
-var has_umbrella = false
+# 0 = no umbrella, 1 = fresh umbrella, 2 = worn umbrella, 3 = broken umbrella, 4 = conductive umbrella
+var umbrella_state = 0
+var umbrella_pickup
 var health = MAX_HEALTH
 
 # Get the gravity from the project settings to be synced with RigidBody nodes.
@@ -16,8 +19,21 @@ var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 
 func _physics_process(delta):
 	# Reduce health
-	if !has_umbrella:
+	if umbrella_state == 0 or umbrella_state >= 3:
 		health -= HEALTH_REDUCEMENT
+	else:
+		var umbrella_time_elapsed = Time.get_ticks_msec() - umbrella_pickup
+		if umbrella_time_elapsed > UMBRELLA_DURATION * 0.8:
+			#change from fresh umbrella to worn umbrella
+			if umbrella_state == 1:
+				umbrella_state = 2
+			#change to broken umbrella
+			elif umbrella_time_elapsed > UMBRELLA_DURATION:
+				#change to conductive umbrella if another second has passed
+				if umbrella_time_elapsed > UMBRELLA_DURATION + 1000:
+					umbrella_state = 4
+				else:
+					umbrella_state = 3
 	
 	# Dead
 	if health <= 0:
@@ -46,7 +62,9 @@ func handle_movement(delta):
 	move_and_slide()
 
 func receive_umbrella():
-	has_umbrella = true
-	
+	if umbrella_state == 0:
+		umbrella_state = 1
+		umbrella_pickup = Time.get_ticks_msec()
+
 func collect_wrench():
 	health = min(MAX_HEALTH, health + HEALTH_RECOVERY)
