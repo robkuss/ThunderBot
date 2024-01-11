@@ -2,6 +2,7 @@ extends Node2D
 
 var player: CharacterBody2D
 var timer: Timer
+var RayCast: RayCast2D
 var lightningCooldown : float = 5.0
 var lightningWarning: float = 1.5
 var lightningTimeToStrike: float = 0.5
@@ -20,7 +21,9 @@ func _ready():
 	player = $"../player"
 	warningSprite = $warning_sprite
 	lightningSprite = $lightning_sprite
+	RayCast = $Area2D/CollisionShape2D/RayCast2D
 	timer = $Timer
+	RayCast.add_exception(player)
 	timer.timeout.connect(handleTimeOut)
 	timer.start(5.0)
 
@@ -28,6 +31,7 @@ func _ready():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	print(timer.time_left)
+		
 	if canStrike && !followsPlayer:
 		if randi_range(0, 10) == 1:
 			canStrike = false
@@ -36,11 +40,13 @@ func _process(delta):
 		position = player.position
 		
 func handleTimeOut():
-	print("time out")
+	#print("time out")
 	
 	if willSrikte:
-		print("got here")
+		#print("got here")
 		willSrikte = false
+		var x = (position.distance_to(RayCast.get_collision_point()))
+		position.y = -256#position.y - x - RayCast.target_position.y
 		lightningSprite.visible = true
 		timer.start(duration)
 		onCooldown = true
@@ -56,7 +62,7 @@ func handleTimeOut():
 	
 	elif followsPlayer:
 		followsPlayer = false
-		#warningSprite.visible = false
+		warningSprite.visible = false
 		willSrikte = true
 		timer.start(lightningTimeToStrike)
 		

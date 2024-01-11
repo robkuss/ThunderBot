@@ -11,7 +11,7 @@ script = ExtResource("1_pxdcn")
 
 [node name="lightning" parent="." instance=ExtResource("2_wv1p1")]
 z_index = 1
-position = Vector2(187, -258)
+position = Vector2(487, -257)
 scale = Vector2(2, 3)
 
 [node name="TileMap" parent="." instance=ExtResource("1_vq20g")]
