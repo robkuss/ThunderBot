@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://entities/main/main.gd" id="1_pxdcn"]
 [ext_resource type="PackedScene" uid="uid://dp2wrumco0isy" path="res://entities/tilemap/tile_map.tscn" id="1_vq20g"]
 [ext_resource type="PackedScene" uid="uid://chdo1pwjhbf16" path="res://entities/player/player.tscn" id="2_27hof"]
-[ext_resource type="AudioStream" uid="uid://i5awgx4sys3f" path="res://sounds/rain.wav" id="4_vv8ff"]
+[ext_resource type="AudioStream" uid="uid://dj8ryg648le03" path="res://sounds/rain.wav" id="4_vv8ff"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_pxdcn")
@@ -17,6 +17,6 @@ scale = Vector2(4, 4)
 [node name="player" parent="Node2D" instance=ExtResource("2_27hof")]
 position = Vector2(22, -30)
 
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+[node name="RainSound" type="AudioStreamPlayer2D" parent="."]
 scale = Vector2(4, 4)
 stream = ExtResource("4_vv8ff")
