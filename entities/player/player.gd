@@ -104,8 +104,3 @@ func sleepingCloud():
 func restoreSpeed():
 	current_speed = SPEED
 	current_jump_velocity = JUMP_VELOCITY
-
-
-func _on_stun_timer_timeout():
-	current_speed = SPEED
-	current_jump_velocity = JUMP_VELOCITY
