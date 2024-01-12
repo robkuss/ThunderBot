@@ -1,8 +1,8 @@
 extends CharacterBody2D
 
 # Physics constants
-const SPEED = 300.0
-const JUMP_VELOCITY = -400.0
+const SPEED = 280.0
+const JUMP_VELOCITY = -450.0
 # Health constants
 const MAX_HEALTH = 100
 const HEALTH_REDUCEMENT = 0.05
@@ -51,6 +51,7 @@ func _physics_process(delta):
 			#change to broken umbrella
 			elif umbrella_time_elapsed > UMBRELLA_DURATION:
 				#change to conductive umbrella if another second has passed
+				$UmbrellaWarningSound.play()
 				if umbrella_time_elapsed > UMBRELLA_DURATION + 1000:
 					umbrella_state = 4
 				else:
@@ -96,6 +97,8 @@ func receive_umbrella():
 	if umbrella_state == 0:
 		umbrella_state = 1
 		$AnimatedSprite2D/Umbrella.region_rect = umbrella_sprite[1]
+		$UmbrellaCollectSound.play()
+		$UmbrellaCarrySound.play()
 		umbrella_pickup_time = Time.get_ticks_msec()
 		return true
 	return false

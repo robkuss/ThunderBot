@@ -1,10 +1,13 @@
-[gd_scene load_steps=14 format=3 uid="uid://chdo1pwjhbf16"]
+[gd_scene load_steps=17 format=3 uid="uid://chdo1pwjhbf16"]
 
 [ext_resource type="Script" path="res://entities/player/player.gd" id="1_fvarc"]
-[ext_resource type="AudioStream" uid="uid://k3wxmk1tfjqu" path="res://sounds/power_up.wav" id="3_cv1sm"]
-[ext_resource type="AudioStream" uid="uid://v6ruoowl1th2" path="res://sounds/death.wav" id="4_db657"]
-[ext_resource type="Texture2D" uid="uid://c708nxlxjqfgy" path="res://assets/thunderbot_idle_animation.png" id="4_s0oel"]
-[ext_resource type="Texture2D" uid="uid://cswm6gpsfr03j" path="res://assets/umbrella.png" id="5_d23jm"]
+[ext_resource type="AudioStream" uid="uid://4dm7ixwlkkyo" path="res://sounds/power_up.wav" id="3_cv1sm"]
+[ext_resource type="AudioStream" uid="uid://dmxod422s17fl" path="res://sounds/death.wav" id="4_db657"]
+[ext_resource type="Texture2D" uid="uid://ctg01x1q1qg00" path="res://assets/thunderbot_idle_animation.png" id="4_s0oel"]
+[ext_resource type="Texture2D" uid="uid://cs5a14u2rtw27" path="res://assets/umbrella.png" id="5_d23jm"]
+[ext_resource type="AudioStream" uid="uid://dsvv4khpmexk2" path="res://sounds/umbrella_collect.wav" id="6_wcoih"]
+[ext_resource type="AudioStream" uid="uid://c38qjvfafakgp" path="res://sounds/umbrella_carry.wav" id="7_o4r1e"]
+[ext_resource type="AudioStream" uid="uid://60v3fdaev2hk" path="res://sounds/umbrella_warning.wav" id="8_saptn"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1yhr1"]
 radius = 18.0
@@ -87,5 +90,14 @@ position = Vector2(-5, -3)
 texture = ExtResource("5_d23jm")
 region_enabled = true
 region_rect = Rect2(16, 16, 64, 64)
+
+[node name="UmbrellaCollectSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_wcoih")
+
+[node name="UmbrellaCarrySound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_o4r1e")
+
+[node name="UmbrellaWarningSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_saptn")
 
 [connection signal="timeout" from="StunTimer" to="." method="restoreSpeed"]

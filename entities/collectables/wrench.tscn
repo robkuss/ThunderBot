@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://entities/collectables/wrench.gd" id="1_p8j07"]
 [ext_resource type="Texture2D" uid="uid://b0vo5od8ayavy" path="res://assets/wrench.png" id="2_uvqd5"]
-[ext_resource type="AudioStream" uid="uid://cgiem2kwyhqdq" path="res://sounds/power_up.wav" id="3_uyhrt"]
+[ext_resource type="AudioStream" uid="uid://4dm7ixwlkkyo" path="res://sounds/power_up.wav" id="3_uyhrt"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rduqq"]
 radius = 11.3137
