@@ -11,9 +11,9 @@ func _process(delta):
 
 func _on_player_interaction(body):
 	if body.name == "player":
-		body.sleepingCloud()
+		body.slowdown()
 
 
 func _on_player_left(body):
 	if body.name == "player":
-		body.restoreSpeed()
+		body.cureMovement()

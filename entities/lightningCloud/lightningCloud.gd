@@ -11,4 +11,4 @@ func _process(delta):
 
 func _on_player_interaction(body):
 	if body.name == "player":
-		body.lightningCloud()
+		body.shock()
