@@ -61,6 +61,14 @@ func _physics_process(delta):
 		die()
 	
 	handle_movement(delta)
+	if Input.is_action_just_pressed("ui_cancel"):
+		if !get_tree().paused:
+			var menu = load("res://levels/PauseMenu/pauseMenu.tscn")
+			var instance = menu.instantiate()
+			add_child(instance)
+			get_tree().paused = true
+			
+		
 
 
 func handle_corrosion():
@@ -98,7 +106,7 @@ func handle_movement(delta):
 		elif is_on_floor() or coyote:
 			velocity.y = current_jump_velocity
 			coyote = false
-
+	
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction = Input.get_axis("ui_left", "ui_right")

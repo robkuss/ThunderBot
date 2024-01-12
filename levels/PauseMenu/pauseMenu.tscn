@@ -1,0 +1,86 @@
+[gd_scene load_steps=6 format=3 uid="uid://ujo8lxnj6tkt"]
+
+[ext_resource type="Texture2D" uid="uid://bbd6cs5onjl5" path="res://assets/MenuBackGround.png" id="1_q3hnb"]
+[ext_resource type="PackedScene" uid="uid://cv2lbvep5sn6u" path="res://levels/mainMenu/button.tscn" id="2_nfo35"]
+[ext_resource type="Script" path="res://levels/mainMenu/mainMenuButton.gd" id="3_3x6sa"]
+[ext_resource type="Script" path="res://levels/mainMenu/startButton.gd" id="4_2dby8"]
+[ext_resource type="Script" path="res://levels/mainMenu/resumeButton.gd" id="5_o1jnp"]
+
+[node name="pauseMenu" type="Node2D"]
+process_mode = 2
+z_index = 10
+
+[node name="CenterContainer" type="Container" parent="."]
+offset_left = -48.0
+offset_top = -71.0
+offset_right = 336.0
+offset_bottom = 505.0
+scale = Vector2(0.25, 0.25)
+
+[node name="Margin" type="MarginContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(384, 576)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="CenterContainer/Margin"]
+layout_mode = 2
+texture = ExtResource("1_q3hnb")
+expand_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/Margin"]
+layout_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="CenterContainer/Margin/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Label" type="Label" parent="CenterContainer/Margin/VBoxContainer/MarginContainer2"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 38
+text = "Pause"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/Margin/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/Margin/VBoxContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="VBoxContainer" type="HBoxContainer" parent="CenterContainer/Margin/VBoxContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="MainMenuButton" parent="CenterContainer/Margin/VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer" instance=ExtResource("2_nfo35")]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "Main Menu"
+script = ExtResource("3_3x6sa")
+
+[node name="NextLevelButton" parent="CenterContainer/Margin/VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer" instance=ExtResource("2_nfo35")]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "Restart
+"
+script = ExtResource("4_2dby8")
+
+[node name="Button" parent="CenterContainer/Margin/VBoxContainer/MarginContainer/VBoxContainer" instance=ExtResource("2_nfo35")]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Resume"
+script = ExtResource("5_o1jnp")
+
+[connection signal="button_up" from="CenterContainer/Margin/VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer/MainMenuButton" to="CenterContainer/Margin/VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer/MainMenuButton" method="_on_button_up"]
+[connection signal="button_up" from="CenterContainer/Margin/VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer/NextLevelButton" to="CenterContainer/Margin/VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer/NextLevelButton" method="_on_button_up"]
+[connection signal="button_up" from="CenterContainer/Margin/VBoxContainer/MarginContainer/VBoxContainer/Button" to="CenterContainer/Margin/VBoxContainer/MarginContainer/VBoxContainer/Button" method="_on_button_up"]
