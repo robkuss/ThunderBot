@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dp2wrumco0isy" path="res://entities/tilemap/tile_map.tscn" id="1_vq20g"]
 [ext_resource type="PackedScene" uid="uid://ytkv42c10utj" path="res://entities/lightning/lightning.tscn" id="2_4of7d"]
 [ext_resource type="PackedScene" uid="uid://chdo1pwjhbf16" path="res://entities/player/player.tscn" id="2_27hof"]
-[ext_resource type="Texture2D" uid="uid://bam2qivhf73wj" path="res://assets/sky.png" id="2_lk3kv"]
+[ext_resource type="Texture2D" uid="uid://dlpvxlqxeuab7" path="res://assets/sky.png" id="2_lk3kv"]
 [ext_resource type="PackedScene" uid="uid://d01pq8vpi5qsu" path="res://entities/cryingCloud/cryingCloud.tscn" id="6_35e3e"]
 [ext_resource type="PackedScene" uid="uid://ch624lnkgw2m0" path="res://entities/lightningCloud/lightningCloud.tscn" id="7_3uy7d"]
 [ext_resource type="Texture2D" uid="uid://dvtal75k75h7b" path="res://assets/PlayerHpBar.png" id="7_rt62e"]

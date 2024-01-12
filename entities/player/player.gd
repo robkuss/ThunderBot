@@ -14,6 +14,7 @@ const REDUCED_SPEED = 150
 const REDUCED_JUMP_VELOCITY = -250
 const EFFECT_DURATION = 1
 
+const DEATH_HEIGHT = 400
 # 0 = no umbrella, 1 = umbrella, 2 = worn umbrella, 3 = broken umbrella, 4 = conductive umbrella
 var umbrella_state = 0
 var umbrella_pickup_time
@@ -64,7 +65,8 @@ func _physics_process(delta):
 	# Dead
 	if health <= 0 && !isGameOver:
 		die()
-	
+	if position.y > DEATH_HEIGHT:
+		die()
 	handle_movement(delta)
 	
 func handle_movement(delta):
@@ -152,5 +154,5 @@ func restoreSpeed():
 func die():
 	#queue_free()
 	isGameOver = true
-	$DeathSound.play()
+	get_tree().change_scene_to_file("res://levels/DeathScreen/deathScreen.tscn")
 	print("Robothor died")
