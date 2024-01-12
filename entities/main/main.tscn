@@ -1,21 +1,46 @@
+<<<<<<< HEAD
 [gd_scene load_steps=6 format=3 uid="uid://bkn07xoxf5871"]
+=======
+[gd_scene load_steps=6 format=3 uid="uid://cmk1wt03b00es"]
+>>>>>>> 98b660cc2b60463098d6e5773bd7a81f2dc27cad
 
 [ext_resource type="Script" path="res://entities/main/main.gd" id="1_pxdcn"]
 [ext_resource type="PackedScene" uid="uid://dp2wrumco0isy" path="res://entities/tilemap/tile_map.tscn" id="1_vq20g"]
 [ext_resource type="PackedScene" uid="uid://chdo1pwjhbf16" path="res://entities/player/player.tscn" id="2_27hof"]
+<<<<<<< HEAD
 [ext_resource type="AudioStream" uid="uid://djtaq4smaraic" path="res://sounds/rain.wav" id="4_vv8ff"]
 [ext_resource type="PackedScene" uid="uid://bji56jubj4juv" path="res://entities/collectables/wrench.tscn" id="5_yhb8o"]
+=======
+[ext_resource type="Texture2D" uid="uid://bi4js06hx03yj" path="res://assets/sky.png" id="2_lk3kv"]
+[ext_resource type="AudioStream" uid="uid://dj8ryg648le03" path="res://sounds/rain.wav" id="4_vv8ff"]
+>>>>>>> 98b660cc2b60463098d6e5773bd7a81f2dc27cad
 
 [node name="Main" type="Node"]
 script = ExtResource("1_pxdcn")
 
-[node name="TileMap" parent="." instance=ExtResource("1_vq20g")]
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="Sky" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Sky"]
+scale = Vector2(2, 2)
+texture = ExtResource("2_lk3kv")
+centered = false
+
+[node name="RainSound" type="AudioStreamPlayer2D" parent="."]
+scale = Vector2(4, 4)
+stream = ExtResource("4_vv8ff")
 
 [node name="player" parent="." instance=ExtResource("2_27hof")]
 position = Vector2(22, -30)
 
+<<<<<<< HEAD
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("4_vv8ff")
 
 [node name="wrench" parent="." instance=ExtResource("5_yhb8o")]
 position = Vector2(249, -43)
+=======
+[node name="TileMap" parent="." instance=ExtResource("1_vq20g")]
+>>>>>>> 98b660cc2b60463098d6e5773bd7a81f2dc27cad

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://0uewfwaupj8f"
-path="res://.godot/imported/ItemStatsBackground.png-e9bef18a23798c49f909ef1cf6e9a649.ctex"
+uid="uid://cobkjnt0qorq1"
+path="res://.godot/imported/Chain.png-b3fa7bfeaabbbfd7ffbe9fae11df11a5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/ItemStatsBackground.png"
-dest_files=["res://.godot/imported/ItemStatsBackground.png-e9bef18a23798c49f909ef1cf6e9a649.ctex"]
+source_file="res://assets/Chain.png"
+dest_files=["res://.godot/imported/Chain.png-b3fa7bfeaabbbfd7ffbe9fae11df11a5.ctex"]
 
 [params]
 
