@@ -1,15 +1,15 @@
 [gd_scene load_steps=23 format=3 uid="uid://chdo1pwjhbf16"]
 
 [ext_resource type="Script" path="res://entities/player/player.gd" id="1_fvarc"]
-[ext_resource type="Texture2D" uid="uid://cjghtk0w0w7lu" path="res://assets/wrench_score.png" id="2_bi1b1"]
-[ext_resource type="AudioStream" uid="uid://00walm2ft82t" path="res://sounds/power_up.wav" id="3_cv1sm"]
-[ext_resource type="Texture2D" uid="uid://qr040r3vas4a" path="res://assets/thunderbot_idle_animation.png" id="4_s0oel"]
-[ext_resource type="Texture2D" uid="uid://csp0yptbfjxhn" path="res://assets/umbrella.png" id="5_d23jm"]
-[ext_resource type="Texture2D" uid="uid://d364hlf8fivna" path="res://assets/thunderbot_shocked.png" id="5_uwvvs"]
-[ext_resource type="AudioStream" uid="uid://511rd1xeq3d3" path="res://sounds/umbrella_collect.wav" id="6_wcoih"]
-[ext_resource type="AudioStream" uid="uid://dmetv16456afp" path="res://sounds/umbrella_carry.wav" id="7_o4r1e"]
-[ext_resource type="AudioStream" uid="uid://715uq0gs4mwq" path="res://sounds/umbrella_warning.wav" id="8_saptn"]
-[ext_resource type="AudioStream" uid="uid://c3s3n4f8p4b2l" path="res://sounds/rain.wav" id="10_nm00t"]
+[ext_resource type="Texture2D" uid="uid://cpr1j3rhnqmfc" path="res://assets/wrench_score.png" id="2_bi1b1"]
+[ext_resource type="AudioStream" uid="uid://bc3brsv8hjitq" path="res://sounds/power_up.wav" id="3_cv1sm"]
+[ext_resource type="Texture2D" uid="uid://cqp56i45de0gj" path="res://assets/thunderbot_idle_animation.png" id="4_s0oel"]
+[ext_resource type="Texture2D" uid="uid://bv06plcgrn1k4" path="res://assets/umbrella.png" id="5_d23jm"]
+[ext_resource type="Texture2D" uid="uid://dwlbamfer0uut" path="res://assets/thunderbot_shocked.png" id="5_uwvvs"]
+[ext_resource type="AudioStream" uid="uid://ccqmti44levcr" path="res://sounds/umbrella_collect.wav" id="6_wcoih"]
+[ext_resource type="AudioStream" uid="uid://bp07ab16p6tp" path="res://sounds/umbrella_carry.wav" id="7_o4r1e"]
+[ext_resource type="AudioStream" uid="uid://bno7swjbm2eok" path="res://sounds/umbrella_warning.wav" id="8_saptn"]
+[ext_resource type="AudioStream" uid="uid://c568w44ewtqwf" path="res://sounds/rain.wav" id="10_nm00t"]
 
 [sub_resource type="GDScript" id="GDScript_ilpef"]
 script/source = "extends Node
@@ -159,6 +159,7 @@ limit_bottom = 272
 script = SubResource("GDScript_ilpef")
 
 [node name="WrenchScore" type="Sprite2D" parent="Camera2D"]
+z_index = 2
 position = Vector2(211, -115)
 texture = ExtResource("2_bi1b1")
 region_enabled = true
