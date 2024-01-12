@@ -11,9 +11,9 @@ func _process(delta):
 
 func _on_player_interaction(body):
 	if body.name == "player":
-		body.cryingCloud()
+		body.corrosion()
 
 
 func _on_player_exited(body):
 	if body.name == "player":
-		body.restoreHealthReducement()
+		body.cureCorrosion()

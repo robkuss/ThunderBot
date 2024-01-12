@@ -9,9 +9,9 @@ const HEALTH_REDUCEMENT = 0.05
 const HEALTH_RECOVERY = 10
 # EFfect constants
 const UMBRELLA_DURATION = 5000
-const INCREASED_CORROSION = 0.5
-const REDUCED_SPEED = SPEED / 2
-const REDUCED_JUMP_VELOCITY = -250
+const CRYING_CLOUD_CORROSION = 20
+const SLEEPING_CLOUD_SLOWDOWN = 0.1
+const SLEEPING_CLOUD_DRAGDOWN = 0.2
 const EFFECT_DURATION_SEC = 1
 
 const COYOTE_TIME = 0.1
@@ -75,8 +75,8 @@ func handle_corrosion():
 			#change to broken umbrella
 			elif umbrella_time_elapsed > UMBRELLA_DURATION:
 				#change to conductive umbrella if another second has passed
-				$UmbrellaWarningSound.play()
 				if umbrella_time_elapsed > UMBRELLA_DURATION + 1000:
+					$UmbrellaWarningSound.play()
 					umbrella_state = 4
 				else:
 					umbrella_state = 3
@@ -135,35 +135,35 @@ func collect_wrench():
 	$PowerUpSound.play()
 
 
-func cryingCloud():
-	current_health_reducement = INCREASED_CORROSION
+func corrosion():
+	current_health_reducement = HEALTH_REDUCEMENT * CRYING_CLOUD_CORROSION
 
 
-func restoreHealthReducement():
+func cureCorrosion():
 	current_health_reducement = HEALTH_REDUCEMENT
 
 
-func lightningCloud():
+func shock():
 	current_speed = 0
 	current_jump_velocity = 0
 	$AnimatedSprite2D.play("shocked")
 	$StunTimer.start(EFFECT_DURATION_SEC)
 
 
-func sleepingCloud():
-	current_speed = REDUCED_SPEED
-	current_jump_velocity = REDUCED_JUMP_VELOCITY
+func slowdown():
+	current_speed = SPEED * SLEEPING_CLOUD_SLOWDOWN
+	current_jump_velocity = JUMP_VELOCITY * SLEEPING_CLOUD_DRAGDOWN
 
 
 func lightningStrike():
-	lightningCloud()
+	shock()
 	$"../light_flash_effect".position = position - (get_viewport().size / 2 as Vector2)
 	$"../light_flash_effect/ColorRect/AnimationPlayer".play("light_fade")
 	health -= 15.0
 	umbrella_state = 0
 
 
-func restoreSpeed():
+func cureMovement():
 	current_speed = SPEED
 	current_jump_velocity = JUMP_VELOCITY
 	$AnimatedSprite2D.play("idle")
