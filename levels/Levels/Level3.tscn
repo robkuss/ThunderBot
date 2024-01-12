@@ -59,7 +59,7 @@ script = ExtResource("7_antib")
 player = NodePath("../../player")
 
 [node name="repairShop" parent="." instance=ExtResource("8_jw6vm")]
-position = Vector2(2205, -165)
+position = Vector2(2205, -176)
 
 [node name="TileMap" parent="." instance=ExtResource("9_ktgcx")]
 position = Vector2(1, 0)
