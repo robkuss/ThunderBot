@@ -138,6 +138,8 @@ func sleepingCloud():
 
 func lightningStrike():
 	lightningCloud()
+	$"../light_flash_effect".position = position - (get_viewport().size / 2 as Vector2)
+	$"../light_flash_effect/ColorRect/AnimationPlayer".play("light_fade")
 	health -= 15.0
 	umbrella_state = 0
 
