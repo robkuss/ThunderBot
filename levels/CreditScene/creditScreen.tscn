@@ -22,22 +22,31 @@ text = "Credits
 "
 horizontal_alignment = 1
 
+[node name="HSeparator8" type="HSeparator" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
 [node name="Credit" type="HBoxContainer" parent="VBoxContainer"]
 layout_mode = 2
 
 [node name="Job" type="Label" parent="VBoxContainer/Credit"]
 custom_minimum_size = Vector2(960, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "Developer"
+theme_override_font_sizes/font_size = 40
+text = "Coding"
 horizontal_alignment = 1
 
 [node name="Name" type="Label" parent="VBoxContainer/Credit"]
 custom_minimum_size = Vector2(960, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "Max Mustermann"
+theme_override_font_sizes/font_size = 40
+text = "Kilian Stock    Robert Kuss    Selina Kutz
+Can Sahin    Florian Ratusny-Hofmann"
 horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
 
 [node name="Credit2" type="HBoxContainer" parent="VBoxContainer"]
 layout_mode = 2
@@ -45,16 +54,20 @@ layout_mode = 2
 [node name="Job" type="Label" parent="VBoxContainer/Credit2"]
 custom_minimum_size = Vector2(960, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "Developer"
+theme_override_font_sizes/font_size = 40
+text = "Sound Design"
 horizontal_alignment = 1
 
 [node name="Name" type="Label" parent="VBoxContainer/Credit2"]
 custom_minimum_size = Vector2(960, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "Max Mustermann"
+theme_override_font_sizes/font_size = 40
+text = "Robert Kuss"
 horizontal_alignment = 1
+
+[node name="HSeparator2" type="HSeparator" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
 
 [node name="Credit3" type="HBoxContainer" parent="VBoxContainer"]
 layout_mode = 2
@@ -62,16 +75,20 @@ layout_mode = 2
 [node name="Job" type="Label" parent="VBoxContainer/Credit3"]
 custom_minimum_size = Vector2(960, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "Developer"
+theme_override_font_sizes/font_size = 40
+text = "Character Design"
 horizontal_alignment = 1
 
 [node name="Name" type="Label" parent="VBoxContainer/Credit3"]
 custom_minimum_size = Vector2(960, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "Max Mustermann"
+theme_override_font_sizes/font_size = 40
+text = "Kilian Stock   Robert Kuss    Can Sahin"
 horizontal_alignment = 1
+
+[node name="HSeparator3" type="HSeparator" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
 
 [node name="Credit4" type="HBoxContainer" parent="VBoxContainer"]
 layout_mode = 2
@@ -79,16 +96,20 @@ layout_mode = 2
 [node name="Job" type="Label" parent="VBoxContainer/Credit4"]
 custom_minimum_size = Vector2(960, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "Developer"
+theme_override_font_sizes/font_size = 40
+text = "Level Design"
 horizontal_alignment = 1
 
 [node name="Name" type="Label" parent="VBoxContainer/Credit4"]
 custom_minimum_size = Vector2(960, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "Max Mustermann"
+theme_override_font_sizes/font_size = 40
+text = "Robert Kuss"
 horizontal_alignment = 1
+
+[node name="HSeparator4" type="HSeparator" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
 
 [node name="Credit5" type="HBoxContainer" parent="VBoxContainer"]
 layout_mode = 2
@@ -96,16 +117,20 @@ layout_mode = 2
 [node name="Job" type="Label" parent="VBoxContainer/Credit5"]
 custom_minimum_size = Vector2(960, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "Developer"
+theme_override_font_sizes/font_size = 40
+text = "UI Design"
 horizontal_alignment = 1
 
 [node name="Name" type="Label" parent="VBoxContainer/Credit5"]
 custom_minimum_size = Vector2(960, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "Max Mustermann"
+theme_override_font_sizes/font_size = 40
+text = "Kilian Stock"
 horizontal_alignment = 1
+
+[node name="HSeparator5" type="HSeparator" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
 
 [node name="Credit6" type="HBoxContainer" parent="VBoxContainer"]
 layout_mode = 2
@@ -113,16 +138,20 @@ layout_mode = 2
 [node name="Job" type="Label" parent="VBoxContainer/Credit6"]
 custom_minimum_size = Vector2(960, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "Developer"
+theme_override_font_sizes/font_size = 40
+text = "<Platzhalter>"
 horizontal_alignment = 1
 
 [node name="Name" type="Label" parent="VBoxContainer/Credit6"]
 custom_minimum_size = Vector2(960, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "Max Mustermann"
+theme_override_font_sizes/font_size = 40
+text = "<Platzhalter>"
 horizontal_alignment = 1
+
+[node name="HSeparator6" type="HSeparator" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
 
 [node name="Credit7" type="HBoxContainer" parent="VBoxContainer"]
 layout_mode = 2
@@ -130,16 +159,20 @@ layout_mode = 2
 [node name="Job" type="Label" parent="VBoxContainer/Credit7"]
 custom_minimum_size = Vector2(960, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "Developer"
+theme_override_font_sizes/font_size = 40
+text = "<Platzhalter>"
 horizontal_alignment = 1
 
 [node name="Name" type="Label" parent="VBoxContainer/Credit7"]
 custom_minimum_size = Vector2(960, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "Max Mustermann"
+theme_override_font_sizes/font_size = 40
+text = "<Platzhalter>"
 horizontal_alignment = 1
+
+[node name="HSeparator7" type="HSeparator" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
 
 [node name="Credit8" type="HBoxContainer" parent="VBoxContainer"]
 layout_mode = 2
@@ -147,91 +180,25 @@ layout_mode = 2
 [node name="Job" type="Label" parent="VBoxContainer/Credit8"]
 custom_minimum_size = Vector2(960, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "Developer"
+theme_override_font_sizes/font_size = 40
+text = "Shaders"
 horizontal_alignment = 1
 
 [node name="Name" type="Label" parent="VBoxContainer/Credit8"]
 custom_minimum_size = Vector2(960, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "Max Mustermann"
-horizontal_alignment = 1
-
-[node name="Credit9" type="HBoxContainer" parent="VBoxContainer"]
-layout_mode = 2
-
-[node name="Job" type="Label" parent="VBoxContainer/Credit9"]
-custom_minimum_size = Vector2(960, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "Developer"
-horizontal_alignment = 1
-
-[node name="Name" type="Label" parent="VBoxContainer/Credit9"]
-custom_minimum_size = Vector2(960, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "Max Mustermann"
-horizontal_alignment = 1
-
-[node name="Credit10" type="HBoxContainer" parent="VBoxContainer"]
-layout_mode = 2
-
-[node name="Job" type="Label" parent="VBoxContainer/Credit10"]
-custom_minimum_size = Vector2(960, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "Developer"
-horizontal_alignment = 1
-
-[node name="Name" type="Label" parent="VBoxContainer/Credit10"]
-custom_minimum_size = Vector2(960, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "Max Mustermann"
-horizontal_alignment = 1
-
-[node name="Credit11" type="HBoxContainer" parent="VBoxContainer"]
-layout_mode = 2
-
-[node name="Job" type="Label" parent="VBoxContainer/Credit11"]
-custom_minimum_size = Vector2(960, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "Developer"
-horizontal_alignment = 1
-
-[node name="Name" type="Label" parent="VBoxContainer/Credit11"]
-custom_minimum_size = Vector2(960, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "Max Mustermann"
-horizontal_alignment = 1
-
-[node name="Credit12" type="HBoxContainer" parent="VBoxContainer"]
-layout_mode = 2
-
-[node name="Job" type="Label" parent="VBoxContainer/Credit12"]
-custom_minimum_size = Vector2(960, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "Developer"
-horizontal_alignment = 1
-
-[node name="Name" type="Label" parent="VBoxContainer/Credit12"]
-custom_minimum_size = Vector2(960, 0)
-layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "Max Mustermann"
+theme_override_font_sizes/font_size = 40
+text = "\"Lightning\" by FencerDevLog
+\"Rain and Snow with Parallax Effect\"
+by Steampunkdemon"
 horizontal_alignment = 1
 
 [node name="MainMenuButton" parent="." instance=ExtResource("1_8d0jp")]
 custom_minimum_size = Vector2(270, 60)
 offset_left = 761.0
-offset_top = 990.0
+offset_top = 914.0
 offset_right = 1161.0
-offset_bottom = 1050.0
+offset_bottom = 974.0
 theme_override_font_sizes/font_size = 32
 text = "Main Menu"
 script = ExtResource("2_endei")
