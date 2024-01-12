@@ -18,7 +18,7 @@ script/source = "extends Node
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1yhr1"]
 radius = 18.0
-height = 62.0
+height = 50.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4e8sc"]
 atlas = ExtResource("4_s0oel")
@@ -163,6 +163,7 @@ texture = ExtResource("2_bi1b1")
 region_enabled = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 7)
 shape = SubResource("CapsuleShape2D_1yhr1")
 
 [node name="StunTimer" type="Timer" parent="."]
