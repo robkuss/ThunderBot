@@ -49,7 +49,7 @@ texture = SubResource("CanvasTexture_8xuce")
 [node name="lightning_sprite" type="Sprite2D" parent="."]
 visible = false
 material = SubResource("ShaderMaterial_bnriw")
-position = Vector2(8, 0)
+position = Vector2(6, 0)
 scale = Vector2(97, 170.25)
 texture = SubResource("CanvasTexture_byys8")
 
