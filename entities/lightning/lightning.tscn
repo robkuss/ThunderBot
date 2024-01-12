@@ -3,8 +3,8 @@
 [ext_resource type="Shader" path="res://entities/lightning/lightning_alternate.gdshader" id="1_er5ow"]
 [ext_resource type="Script" path="res://entities/lightning/lightning.gd" id="1_pqejh"]
 [ext_resource type="Shader" path="res://entities/lightning/lightning_warning.gdshader" id="2_wh52l"]
-[ext_resource type="AudioStream" uid="uid://c7x8i8mpgrpqx" path="res://sounds/lightning_warning.wav" id="4_1c216"]
-[ext_resource type="AudioStream" uid="uid://dx5vu5ef8ajko" path="res://sounds/lightning.wav" id="5_a81hb"]
+[ext_resource type="AudioStream" uid="uid://kv0ddtkll1ng" path="res://sounds/lightning_warning.wav" id="4_1c216"]
+[ext_resource type="AudioStream" uid="uid://dftuffp10u1no" path="res://sounds/lightning.wav" id="5_a81hb"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_a3vtv"]
 shader = ExtResource("2_wh52l")

@@ -3,13 +3,13 @@
 [ext_resource type="PackedScene" uid="uid://dp2wrumco0isy" path="res://entities/tilemap/tile_map.tscn" id="1_vq20g"]
 [ext_resource type="PackedScene" uid="uid://ytkv42c10utj" path="res://entities/lightning/lightning.tscn" id="2_4of7d"]
 [ext_resource type="PackedScene" uid="uid://chdo1pwjhbf16" path="res://entities/player/player.tscn" id="2_27hof"]
-[ext_resource type="Texture2D" uid="uid://dlpvxlqxeuab7" path="res://assets/sky.png" id="2_lk3kv"]
+[ext_resource type="Texture2D" uid="uid://ddooga8idbjks" path="res://assets/sky.png" id="2_lk3kv"]
 [ext_resource type="PackedScene" uid="uid://d01pq8vpi5qsu" path="res://entities/cryingCloud/cryingCloud.tscn" id="6_35e3e"]
 [ext_resource type="PackedScene" uid="uid://ch624lnkgw2m0" path="res://entities/lightningCloud/lightningCloud.tscn" id="7_3uy7d"]
 [ext_resource type="PackedScene" uid="uid://bvbmeru7je4ei" path="res://entities/repairShop/repairShop.tscn" id="7_r0738"]
-[ext_resource type="Texture2D" uid="uid://dvtal75k75h7b" path="res://assets/PlayerHpBar.png" id="7_rt62e"]
+[ext_resource type="Texture2D" uid="uid://cppyka5sas75f" path="res://assets/PlayerHpBar.png" id="7_rt62e"]
 [ext_resource type="Script" path="res://entities/main/HealthBar.gd" id="8_0l5i0"]
-[ext_resource type="Texture2D" uid="uid://cy6rdqu58kxgs" path="res://assets/PlayerHpBarFront.png" id="8_47uh4"]
+[ext_resource type="Texture2D" uid="uid://bs8e6hdku0xag" path="res://assets/PlayerHpBarFront.png" id="8_47uh4"]
 [ext_resource type="PackedScene" uid="uid://bji56jubj4juv" path="res://entities/collectables/wrench.tscn" id="8_shni7"]
 [ext_resource type="PackedScene" uid="uid://cyjut45orls8m" path="res://entities/collectables/umbrella.tscn" id="9_b6xgn"]
 [ext_resource type="PackedScene" uid="uid://b4q5ydt51ce1m" path="res://entities/sleepingCloud/sleepingCloud.tscn" id="13_cv8uf"]
@@ -42,6 +42,7 @@ position = Vector2(22, -30)
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="CanvasLayer" node_paths=PackedStringArray("player")]
+z_index = 2
 offset_right = 288.0
 offset_bottom = 64.0
 texture_under = ExtResource("7_rt62e")
