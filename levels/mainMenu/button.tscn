@@ -1,6 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://cv2lbvep5sn6u"]
+[gd_scene load_steps=9 format=3 uid="uid://cv2lbvep5sn6u"]
 
 [ext_resource type="Texture2D" uid="uid://mngvxt4rj2n0" path="res://assets/Button.png" id="1_vxl5i"]
+[ext_resource type="AudioStream" uid="uid://b02dxl8hsb0xl" path="res://sounds/death.wav" id="2_gnw5c"]
+[ext_resource type="Script" path="res://levels/mainMenu/PlaySound.gd" id="3_7i7ls"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6adok"]
 texture = ExtResource("1_vxl5i")
@@ -34,3 +36,9 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_io08d")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_tmi0d")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_kkq5s")
 text = "Start"
+
+[node name="PressSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_gnw5c")
+script = ExtResource("3_7i7ls")
+
+[connection signal="button_up" from="." to="PressSound" method="_on_button_button_up"]
