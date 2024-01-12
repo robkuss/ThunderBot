@@ -1,6 +1,6 @@
 [gd_scene load_steps=9 format=3 uid="uid://smvun0cmhuw8"]
 
-[ext_resource type="Texture2D" uid="uid://di5ecnw0cse2o" path="res://assets/MenuBackGround.png" id="1_30gfq"]
+[ext_resource type="Texture2D" uid="uid://bbd6cs5onjl5" path="res://assets/MenuBackGround.png" id="1_30gfq"]
 [ext_resource type="Texture2D" uid="uid://bvxp01mx4e8q4" path="res://assets/Background.png" id="1_k4pbg"]
 [ext_resource type="Script" path="res://levels/mainMenu/mainMenu.gd" id="1_x6fid"]
 [ext_resource type="Texture2D" uid="uid://cobkjnt0qorq1" path="res://assets/Chain.png" id="2_fvoew"]
