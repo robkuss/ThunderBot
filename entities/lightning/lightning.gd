@@ -1,6 +1,9 @@
 extends Node2D
 
+var lightningCloudScene = preload("res://entities/lightningCloud/lightningCloud.tscn")
+
 var player: CharacterBody2D
+var cloud: Area2D
 var timer: Timer
 var RayCast: RayCast2D
 var lightningCooldown : float = 5.0
@@ -14,6 +17,7 @@ var playerHasUmbrella: bool = true
 var duration: float = 0.2
 
 var playerInHitBox: bool = false
+var cloudInHitBox: bool = false
 
 var lightningSprite: Sprite2D
 var warningSprite: Sprite2D
@@ -37,8 +41,8 @@ func _ready():
 func _process(delta):
 	#print(timer.time_left)
 	playerHasUmbrella = true if player.umbrella_state == 3 else false
-	print(playerHasUmbrella)
-	print(player.umbrella_state)
+	#print(playerHasUmbrella)
+	#print(player.umbrella_state)
 	if canStrike && !followsPlayer:
 		if randi_range(0, 10) == 1:
 			canStrike = false
@@ -59,6 +63,11 @@ func handleTimeOut():
 		$LightningStrikeSound.play()
 		if playerInHitBox:
 			player.lightningStrike()
+		if cloudInHitBox && cloud:
+			var lightningCloud = lightningCloudScene.instantiate()
+			cloud.get_parent().add_child(lightningCloud)
+			lightningCloud.position = cloud.position
+			cloud.queue_free()
 		timer.start(duration)
 		onCooldown = true
 		
@@ -92,11 +101,23 @@ func _on_area_2d_body_entered(body):
 	if body is CharacterBody2D:
 		playerInHitBox = true
 		#_hit_by_lightning.emit()
-		print("drin")
+		#print("drin")
 		#player.lightningStrike()
 
 
 func _on_area_2d_body_exited(body):
 	if body is CharacterBody2D:
 		playerInHitBox = false
-		print("raus")
+		#print("raus")
+
+
+func _on_area_2d_area_entered(area):
+	if area.name.contains("cryingCloud") || area.name.contains("sleepingCloud"):
+		cloud = area
+		cloudInHitBox = true
+
+
+func _on_area_2d_area_exited(area):
+	if area.name.contains("cryingCloud") || area.name.contains("sleepingCloud"):
+		cloud = null
+		cloudInHitBox = false
