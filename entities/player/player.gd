@@ -76,14 +76,17 @@ func handle_movement(delta):
 	# Add the gravity.
 	if not is_on_floor():
 		velocity.y += gravity * delta
+	else:
+		$CoyoteTimer.start(0.1)
 
 	# Handle Jump.
 	if Input.is_action_just_pressed("ui_accept"):
 		#trying to jump while holding a broken umbrella will get rid of the umbrella instead
 		if umbrella_state >= 3:
 			toss_umbrella()
-		elif is_on_floor():
+		elif is_on_floor() or $CoyoteTimer.time_left > 0:
 			velocity.y = current_jump_velocity
+			$CoyoteTimer.stop()
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
@@ -92,8 +95,12 @@ func handle_movement(delta):
 		velocity.x = direction * current_speed
 		if Input.is_action_pressed("ui_left"):
 			$AnimatedSprite2D.flip_h = true
+			$AnimatedSprite2D/Umbrella.flip_h = true
+			$AnimatedSprite2D/Umbrella.position.x = 5
 		elif Input.is_action_pressed("ui_right"):
 			$AnimatedSprite2D.flip_h = false
+			$AnimatedSprite2D/Umbrella.flip_h = false
+			$AnimatedSprite2D/Umbrella.position.x = -5
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
