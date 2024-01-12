@@ -10,9 +10,9 @@ const HEALTH_RECOVERY = 10
 # EFfect constants
 const UMBRELLA_DURATION = 5000
 const INCREASED_CORROSION = 0.5
-const REDUCED_SPEED = 150
+const REDUCED_SPEED = SPEED / 2
 const REDUCED_JUMP_VELOCITY = -250
-const EFFECT_DURATION = 1
+const EFFECT_DURATION_SEC = 1
 
 const DEATH_HEIGHT = 400
 # 0 = no umbrella, 1 = umbrella, 2 = worn umbrella, 3 = broken umbrella, 4 = conductive umbrella
@@ -34,15 +34,26 @@ var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 func _ready():
 	$AnimatedSprite2D.play("idle")
 
-var rng = RandomNumberGenerator.new()
+
 func _physics_process(delta):
 	if (!$RainSound.playing):
 		$RainSound.play()
 	
-	if (!isGameOver):
-		pass#print(health)
+	# Reduce health / update Umbrella state
+	handle_corrosion()
 	
-	# Reduce health
+	# Update Umbrella Sprite
+	if umbrella_state < 4:
+		$AnimatedSprite2D/Umbrella.region_rect = umbrella_sprite[umbrella_state]
+
+	# Dead
+	if (health <= 0 && !isGameOver) || (position.y > DEATH_HEIGHT):
+		die()
+	
+	handle_movement(delta)
+
+
+func handle_corrosion():
 	if umbrella_state == 0 or umbrella_state >= 3:
 		health -= current_health_reducement
 	else:
@@ -51,7 +62,6 @@ func _physics_process(delta):
 			#change from fresh umbrella to worn umbrella
 			if umbrella_state == 1:
 				umbrella_state = 2
-				$AnimatedSprite2D/Umbrella.region_rect = umbrella_sprite[2]
 			#change to broken umbrella
 			elif umbrella_time_elapsed > UMBRELLA_DURATION:
 				#change to conductive umbrella if another second has passed
@@ -60,15 +70,8 @@ func _physics_process(delta):
 					umbrella_state = 4
 				else:
 					umbrella_state = 3
-				$AnimatedSprite2D/Umbrella.region_rect = umbrella_sprite[3]
-	
-	# Dead
-	if health <= 0 && !isGameOver:
-		die()
-	if position.y > DEATH_HEIGHT:
-		die()
-	handle_movement(delta)
-	
+
+
 func handle_movement(delta):
 	# Add the gravity.
 	if not is_on_floor():
@@ -87,11 +90,10 @@ func handle_movement(delta):
 	var direction = Input.get_axis("ui_left", "ui_right")
 	if direction:
 		velocity.x = direction * current_speed
-		if is_on_floor():
-			if Input.is_action_pressed("ui_left"):
-				$AnimatedSprite2D.flip_h = true
-			elif Input.is_action_pressed("ui_right"):
-				$AnimatedSprite2D.flip_h = false
+		if Input.is_action_pressed("ui_left"):
+			$AnimatedSprite2D.flip_h = true
+		elif Input.is_action_pressed("ui_right"):
+			$AnimatedSprite2D.flip_h = false
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
@@ -100,7 +102,6 @@ func handle_movement(delta):
 func receive_umbrella():
 	if umbrella_state == 0:
 		umbrella_state = 1
-		$AnimatedSprite2D/Umbrella.region_rect = umbrella_sprite[1]
 		$UmbrellaCollectSound.play()
 		$UmbrellaCarrySound.play()
 		umbrella_pickup_time = Time.get_ticks_msec()
@@ -109,7 +110,6 @@ func receive_umbrella():
 
 func toss_umbrella():
 	umbrella_state = 0
-	$AnimatedSprite2D/Umbrella.region_rect = umbrella_sprite[0]
 
 func collect_wrench():
 	health = min(MAX_HEALTH, health + HEALTH_RECOVERY)
@@ -117,43 +117,38 @@ func collect_wrench():
 
 
 func cryingCloud():
-	print("increased Corrosion")
 	current_health_reducement = INCREASED_CORROSION
 
 
 func restoreHealthReducement():
-	print("restored corrosion")
 	current_health_reducement = HEALTH_REDUCEMENT
 
-	
+
 func lightningCloud():
 	current_speed = 0
 	current_jump_velocity = 0
 	$AnimatedSprite2D.play("shocked")
-	$StunTimer.start(EFFECT_DURATION)
+	$StunTimer.start(EFFECT_DURATION_SEC)
 
 
 func sleepingCloud():
 	current_speed = REDUCED_SPEED
 	current_jump_velocity = REDUCED_JUMP_VELOCITY
-	
+
+
 func lightningStrike():
-	current_speed = 0
-	current_jump_velocity = 0
-	$StunTimer.start((EFFECT_DURATION))
-	$AnimatedSprite2D.play("shocked")
+	lightningCloud()
 	health -= 15.0
 	umbrella_state = 0
-	$AnimatedSprite2D/Umbrella.region_rect = umbrella_sprite[0]
 
 
 func restoreSpeed():
 	current_speed = SPEED
 	current_jump_velocity = JUMP_VELOCITY
 	$AnimatedSprite2D.play("idle")
-	
+
+
 func die():
-	#queue_free()
 	isGameOver = true
 	get_tree().change_scene_to_file("res://levels/DeathScreen/deathScreen.tscn")
 	print("Robothor died")

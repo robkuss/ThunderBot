@@ -1,20 +1,41 @@
-[gd_scene load_steps=4 format=3 uid="uid://bvbmeru7je4ei"]
+[gd_scene load_steps=8 format=3 uid="uid://bvbmeru7je4ei"]
 
-[ext_resource type="Texture2D" uid="uid://ce74geyyeif4n" path="res://assets/repair_shop_outside.png" id="1_qbtsa"]
-[ext_resource type="Texture2D" uid="uid://pg3ufauej25s" path="res://assets/repair_shop_inside.png" id="2_fq7hs"]
+[ext_resource type="Texture2D" uid="uid://bnykvktosas3n" path="res://assets/repair_shop_outside0.png" id="1_pxly1"]
+[ext_resource type="Texture2D" uid="uid://cenboneqldwan" path="res://assets/repair_shop_outside1.png" id="2_gio5c"]
+[ext_resource type="Texture2D" uid="uid://crp71msbmfcbe" path="res://assets/repair_shop_outside2.png" id="3_xo5tn"]
+[ext_resource type="Texture2D" uid="uid://bsud3paovolaf" path="res://assets/repair_shop_outside3.png" id="4_3birg"]
+[ext_resource type="Texture2D" uid="uid://csf6hqsnv1qlk" path="res://assets/repair_shop_inside_incomplete.png" id="5_o4cs8"]
+[ext_resource type="Texture2D" uid="uid://dqmifp0qtjvsb" path="res://assets/repair_shop_inside_complete.png" id="6_bk5rc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wf5ga"]
 size = Vector2(11, 64)
 
 [node name="repairShop" type="Area2D"]
 
-[node name="Outside" type="Sprite2D" parent="."]
-texture = ExtResource("1_qbtsa")
-
-[node name="Inside" type="Sprite2D" parent="."]
-z_index = -1
-texture = ExtResource("2_fq7hs")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(47.5, 16)
 shape = SubResource("RectangleShape2D_wf5ga")
+
+[node name="Outside" type="Sprite2D" parent="."]
+texture = ExtResource("1_pxly1")
+
+[node name="Outside1" type="Sprite2D" parent="Outside"]
+visible = false
+texture = ExtResource("2_gio5c")
+
+[node name="Outside2" type="Sprite2D" parent="Outside"]
+visible = false
+texture = ExtResource("3_xo5tn")
+
+[node name="Outside3" type="Sprite2D" parent="Outside"]
+visible = false
+texture = ExtResource("4_3birg")
+
+[node name="Inside" type="Sprite2D" parent="."]
+z_index = -1
+texture = ExtResource("5_o4cs8")
+
+[node name="Inside Complete" type="Sprite2D" parent="Inside"]
+visible = false
+z_index = -1
+texture = ExtResource("6_bk5rc")
