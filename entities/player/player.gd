@@ -141,6 +141,7 @@ func lightningStrike():
 	current_speed = 0
 	current_jump_velocity = 0
 	$StunTimer.start((EFFECT_DURATION))
+	$AnimatedSprite2D.play("shocked")
 	health -= 15.0
 	umbrella_state = 0
 	$AnimatedSprite2D/Umbrella.region_rect = umbrella_sprite[0]
