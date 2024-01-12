@@ -98,7 +98,7 @@ func handle_corrosion():
 func handle_movement(delta):
 	# Add the gravity.
 	if not is_on_floor():
-		velocity.y += gravity * delta
+		velocity.y += gravity * delta * (0.5 if umbrella_state == 1 else (0.75 if umbrella_state == 2 else 1))
 	else:
 		coyote = true
 		$CoyoteTimer.start(COYOTE_TIME)
