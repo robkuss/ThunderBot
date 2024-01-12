@@ -41,7 +41,6 @@ func _ready():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	#print(timer.time_left)
-	print(scale, $lightning_sprite.scale)
 	playerHasUmbrella = true if player.umbrella_state == 3 else false
 	#print(playerHasUmbrella)
 	#print(player.umbrella_state)
