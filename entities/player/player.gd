@@ -13,6 +13,7 @@ const CRYING_CLOUD_CORROSION = 20
 const SLEEPING_CLOUD_SLOWDOWN = 0.1
 const SLEEPING_CLOUD_DRAGDOWN = 0.2
 const EFFECT_DURATION_SEC = 1
+const LIGHTNING_DAMAGE = 30
 
 const COYOTE_TIME = 0.1
 
@@ -95,7 +96,7 @@ func handle_movement(delta):
 		#trying to jump while holding a broken umbrella will get rid of the umbrella instead
 		if umbrella_state >= 3:
 			toss_umbrella()
-		elif is_on_floor() or coyote:
+		if is_on_floor() or coyote:
 			velocity.y = current_jump_velocity
 			coyote = false
 
@@ -159,7 +160,7 @@ func lightningStrike():
 	shock()
 	$"../light_flash_effect".position = position - (get_viewport().size / 2 as Vector2)
 	$"../light_flash_effect/ColorRect/AnimationPlayer".play("light_fade")
-	health -= 15.0
+	health -= LIGHTNING_DAMAGE
 	umbrella_state = 0
 
 
