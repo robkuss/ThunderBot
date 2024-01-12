@@ -26,6 +26,7 @@ signal _hit_by_lightning
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	scale = Vector2(2.0 , 3.0)
 	player = $"../player"
 	warningSprite = $warning_sprite
 	lightningSprite = $lightning_sprite
@@ -40,6 +41,7 @@ func _ready():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	#print(timer.time_left)
+	print(scale, $lightning_sprite.scale)
 	playerHasUmbrella = true if player.umbrella_state == 3 else false
 	#print(playerHasUmbrella)
 	#print(player.umbrella_state)
@@ -58,7 +60,7 @@ func handleTimeOut():
 		warningSprite.visible = false
 		willSrikte = false
 		var x = (position.distance_to(RayCast.get_collision_point()))
-		position.y = RayCast.get_collision_point().y - 170.25 * 1.5#position.y - x - RayCast.target_position.y
+		position.y = RayCast.get_collision_point().y - scale.y * $lightning_sprite.scale.y / 2#170.25 * 1.5#position.y - x - RayCast.target_position.y
 		lightningSprite.visible = true
 		$LightningStrikeSound.play()
 		if playerInHitBox:
