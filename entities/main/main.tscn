@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://cmk1wt03b00es"]
+[gd_scene load_steps=15 format=3 uid="uid://cmk1wt03b00es"]
 
 [ext_resource type="Script" path="res://entities/main/main.gd" id="1_pxdcn"]
 [ext_resource type="PackedScene" uid="uid://dp2wrumco0isy" path="res://entities/tilemap/tile_map.tscn" id="1_vq20g"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://ddooga8idbjks" path="res://assets/sky.png" id="2_lk3kv"]
 [ext_resource type="AudioStream" uid="uid://8dwr3f6hruh2" path="res://sounds/rain.wav" id="4_vv8ff"]
 [ext_resource type="PackedScene" uid="uid://d01pq8vpi5qsu" path="res://entities/cryingCloud/cryingCloud.tscn" id="6_35e3e"]
+[ext_resource type="PackedScene" uid="uid://bq13g2y7uf3dd" path="res://entities/rain/rain.tscn" id="6_moep4"]
 [ext_resource type="PackedScene" uid="uid://ch624lnkgw2m0" path="res://entities/lightningCloud/lightningCloud.tscn" id="7_3uy7d"]
 [ext_resource type="Texture2D" uid="uid://cppyka5sas75f" path="res://assets/PlayerHpBar.png" id="7_rt62e"]
 [ext_resource type="Script" path="res://entities/main/HealthBar.gd" id="8_0l5i0"]
@@ -16,6 +17,11 @@
 
 [node name="Main" type="Node"]
 script = ExtResource("1_pxdcn")
+
+[node name="rain" parent="." instance=ExtResource("6_moep4")]
+z_index = 1
+position = Vector2(-1000, -500)
+scale = Vector2(5, 5)
 
 [node name="lightning" parent="." instance=ExtResource("2_4of7d")]
 z_index = 1
@@ -42,6 +48,7 @@ position = Vector2(22, -30)
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="CanvasLayer" node_paths=PackedStringArray("player")]
+z_index = 2
 offset_right = 288.0
 offset_bottom = 64.0
 texture_under = ExtResource("7_rt62e")

@@ -1,0 +1,53 @@
+[gd_scene load_steps=5 format=3 uid="uid://bq13g2y7uf3dd"]
+
+[ext_resource type="Shader" path="res://entities/rain/rain.gdshader" id="1_6oswk"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ypdhd"]
+shader = ExtResource("1_6oswk")
+shader_parameter/rain_amount = 200.0
+shader_parameter/near_rain_length = 0.2
+shader_parameter/far_rain_length = 0.1
+shader_parameter/near_rain_width = 1.0
+shader_parameter/far_rain_width = 0.5
+shader_parameter/near_rain_transparency = 1.0
+shader_parameter/far_rain_transparency = 0.5
+shader_parameter/rain_color = Color(0.215686, 0.317647, 0.458824, 1)
+shader_parameter/base_rain_speed = 0.5
+shader_parameter/additional_rain_speed = 0.5
+shader_parameter/slant = -0.294
+shader_parameter/border_value = 0.8
+shader_parameter/test = 10.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a5117"]
+shader = ExtResource("1_6oswk")
+shader_parameter/rain_amount = 10000.0
+shader_parameter/near_rain_length = 0.01
+shader_parameter/far_rain_length = 0.01
+shader_parameter/near_rain_width = 1.0
+shader_parameter/far_rain_width = 0.8
+shader_parameter/near_rain_transparency = 1.0
+shader_parameter/far_rain_transparency = 1.0
+shader_parameter/rain_color = Color(0.215686, 0.317647, 0.458824, 1)
+shader_parameter/base_rain_speed = 0.1
+shader_parameter/additional_rain_speed = 0.5
+shader_parameter/slant = -0.159
+shader_parameter/border_value = 0.601
+shader_parameter/test = 15.0
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_pahnn"]
+
+[node name="rain" type="Node2D"]
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_ypdhd")
+offset_left = -99.0
+offset_right = 90.0
+offset_bottom = 208.0
+size_flags_stretch_ratio = 0.0
+
+[node name="rain_sprite" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_a5117")
+scale = Vector2(2719, 1860)
+texture = SubResource("CanvasTexture_pahnn")
+centered = false
