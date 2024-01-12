@@ -5,22 +5,31 @@
 [ext_resource type="Texture2D" uid="uid://pg3ufauej25s" path="res://assets/repair_shop_inside.png" id="2_ol3mh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wf5ga"]
-size = Vector2(11, 64)
+size = Vector2(5, 64)
 
 [node name="repairShop" type="Area2D"]
 script = ExtResource("1_fepg1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(47.5, 16)
+position = Vector2(44.5, 16)
 shape = SubResource("RectangleShape2D_wf5ga")
 
 [node name="Outside" type="Sprite2D" parent="."]
 texture = ExtResource("1_sinm5")
 region_enabled = true
+region_rect = Rect2(0, 0, 128, 128)
 
 [node name="Inside" type="Sprite2D" parent="."]
+visible = false
 z_index = -1
 texture = ExtResource("2_ol3mh")
 region_enabled = true
+region_rect = Rect2(0, 0, 128, 128)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
+build_mode = 1
+polygon = PackedVector2Array(-53, -12, -53, -16, -64, -16, -64, -17, -47, -34, -32, -34, -32, -44, 33, -44, 33, -34, 46, -34, 63, -17, 63, -16, 53, -16, 53, 48, 51, 48, 51, -12)
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
