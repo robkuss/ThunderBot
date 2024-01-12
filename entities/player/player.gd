@@ -71,6 +71,9 @@ func _physics_process(delta):
 	
 	$Camera2D/Rust.modulate = Color(1,1,1, (1-(health / MAX_HEALTH)))
 	
+	#sadge
+	#$AnimatedSprite2D.modulate = Color(1-(87.0/255 *(1-(health / MAX_HEALTH))), 1-( 247.0/255 *(1-(health / MAX_HEALTH))), 1-(255.0/255*(1-(health / MAX_HEALTH))))
+	
 
 
 func handle_corrosion():
