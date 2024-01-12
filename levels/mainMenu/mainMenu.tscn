@@ -1,12 +1,13 @@
-[gd_scene load_steps=8 format=3 uid="uid://smvun0cmhuw8"]
+[gd_scene load_steps=9 format=3 uid="uid://smvun0cmhuw8"]
 
 [ext_resource type="Texture2D" uid="uid://di5ecnw0cse2o" path="res://assets/MenuBackGround.png" id="1_30gfq"]
 [ext_resource type="Texture2D" uid="uid://bvxp01mx4e8q4" path="res://assets/Background.png" id="1_k4pbg"]
+[ext_resource type="Script" path="res://levels/mainMenu/mainMenu.gd" id="1_x6fid"]
 [ext_resource type="Texture2D" uid="uid://cobkjnt0qorq1" path="res://assets/Chain.png" id="2_fvoew"]
 [ext_resource type="PackedScene" uid="uid://cv2lbvep5sn6u" path="res://levels/mainMenu/button.tscn" id="2_tuv5m"]
-[ext_resource type="Script" path="res://levels/mainMenu/startButton.gd" id="4_lynjd"]
 [ext_resource type="Script" path="res://levels/mainMenu/creditButton.gd" id="5_nv5og"]
 [ext_resource type="Script" path="res://levels/mainMenu/quitButton.gd" id="6_4tslk"]
+[ext_resource type="Script" path="res://levels/mainMenu/storyButton.gd" id="6_sqkk6"]
 
 [node name="mainMenu" type="Control"]
 layout_mode = 3
@@ -18,6 +19,7 @@ offset_bottom = -953.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(1.5, 1.5)
+script = ExtResource("1_x6fid")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="."]
 layout_mode = 0
@@ -122,7 +124,7 @@ theme_override_constants/margin_bottom = 2
 layout_mode = 2
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 32
-script = ExtResource("4_lynjd")
+script = ExtResource("6_sqkk6")
 
 [node name="CreditButtonControl" type="Control" parent="menu/MenuBG/MarginContainer/ButtonContainer"]
 custom_minimum_size = Vector2(0, 70)
