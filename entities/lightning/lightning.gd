@@ -56,6 +56,7 @@ func handleTimeOut():
 		var x = (position.distance_to(RayCast.get_collision_point()))
 		position.y = RayCast.get_collision_point().y - 170.25 * 1.5#position.y - x - RayCast.target_position.y
 		lightningSprite.visible = true
+		$LightningStrikeSound.play()
 		if playerInHitBox:
 			player.lightningStrike()
 		timer.start(duration)
@@ -83,6 +84,7 @@ func handleTimeOut():
 func lightningPrep():
 	timer.start(lightningWarning)
 	warningSprite.visible = true
+	$LightningWarningSound.play()
 	followsPlayer = true
 
 

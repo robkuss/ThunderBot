@@ -1,8 +1,10 @@
-[gd_scene load_steps=9 format=3 uid="uid://ytkv42c10utj"]
+[gd_scene load_steps=11 format=3 uid="uid://ytkv42c10utj"]
 
 [ext_resource type="Shader" path="res://entities/lightning/lightning_alternate.gdshader" id="1_er5ow"]
 [ext_resource type="Script" path="res://entities/lightning/lightning.gd" id="1_pqejh"]
 [ext_resource type="Shader" path="res://entities/lightning/lightning_warning.gdshader" id="2_wh52l"]
+[ext_resource type="AudioStream" uid="uid://bctqq6prtkiws" path="res://sounds/lightning_warning.wav" id="4_1c216"]
+[ext_resource type="AudioStream" uid="uid://537cfewp8d4b" path="res://sounds/lightning.wav" id="5_a81hb"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_a3vtv"]
 shader = ExtResource("2_wh52l")
@@ -61,6 +63,12 @@ target_position = Vector2(0, 85)
 collide_with_areas = true
 
 [node name="Timer" type="Timer" parent="."]
+
+[node name="LightningWarningSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_1c216")
+
+[node name="LightningStrikeSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_a81hb")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
