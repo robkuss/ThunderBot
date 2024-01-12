@@ -22,6 +22,7 @@ var health = MAX_HEALTH
 var current_health_reducement = HEALTH_REDUCEMENT
 var current_speed = SPEED
 var current_jump_velocity = JUMP_VELOCITY
+var coyote
 
 var isGameOver = false
 
@@ -77,6 +78,7 @@ func handle_movement(delta):
 	if not is_on_floor():
 		velocity.y += gravity * delta
 	else:
+		coyote = true
 		$CoyoteTimer.start(0.1)
 
 	# Handle Jump.
@@ -84,9 +86,9 @@ func handle_movement(delta):
 		#trying to jump while holding a broken umbrella will get rid of the umbrella instead
 		if umbrella_state >= 3:
 			toss_umbrella()
-		elif is_on_floor() or $CoyoteTimer.time_left > 0:
+		elif is_on_floor() or coyote:
 			velocity.y = current_jump_velocity
-			$CoyoteTimer.stop()
+			coyote = false
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
@@ -162,3 +164,7 @@ func die():
 	isGameOver = true
 	get_tree().change_scene_to_file("res://levels/DeathScreen/deathScreen.tscn")
 	print("Robothor died")
+
+
+func _on_coyote_timer_timeout():
+	coyote = false
