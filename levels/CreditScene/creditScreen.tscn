@@ -104,7 +104,7 @@ horizontal_alignment = 1
 custom_minimum_size = Vector2(960, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 40
-text = "Robert Kuss"
+text = "Robert Kuss    Kilian Stock    Selina Kutz"
 horizontal_alignment = 1
 
 [node name="HSeparator4" type="HSeparator" parent="VBoxContainer"]
@@ -139,14 +139,14 @@ layout_mode = 2
 custom_minimum_size = Vector2(960, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 40
-text = "<Platzhalter>"
+text = "Idee & Konzept"
 horizontal_alignment = 1
 
 [node name="Name" type="Label" parent="VBoxContainer/Credit6"]
 custom_minimum_size = Vector2(960, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 40
-text = "<Platzhalter>"
+text = "Can Sahin"
 horizontal_alignment = 1
 
 [node name="HSeparator6" type="HSeparator" parent="VBoxContainer"]
@@ -160,14 +160,14 @@ layout_mode = 2
 custom_minimum_size = Vector2(960, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 40
-text = "<Platzhalter>"
+text = "VFX"
 horizontal_alignment = 1
 
 [node name="Name" type="Label" parent="VBoxContainer/Credit7"]
 custom_minimum_size = Vector2(960, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 40
-text = "<Platzhalter>"
+text = "Florian Ratusny-Hofmann"
 horizontal_alignment = 1
 
 [node name="HSeparator7" type="HSeparator" parent="VBoxContainer"]
