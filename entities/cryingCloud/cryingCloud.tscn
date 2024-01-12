@@ -1,6 +1,6 @@
 [gd_scene load_steps=10 format=3 uid="uid://d01pq8vpi5qsu"]
 
-[ext_resource type="Texture2D" uid="uid://cskrarmyhmkg6" path="res://assets/CryingCloud.png" id="1_ewa8o"]
+[ext_resource type="Texture2D" uid="uid://1v5y16k010na" path="res://assets/CryingCloud.png" id="1_ewa8o"]
 [ext_resource type="Script" path="res://entities/cryingCloud/cryingCloud.gd" id="1_vpq4n"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_h84oc"]
