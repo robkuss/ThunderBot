@@ -7,8 +7,8 @@ var cloud: Area2D
 var timer: Timer
 var RayCast: RayCast2D
 var lightningCooldown : float = 5.0
-var lightningWarning: float = 1.5
-var lightningTimeToStrike: float = 0.5
+var lightningWarning: float = 0.5
+var lightningTimeToStrike: float = 0.25
 var canStrike: bool = false
 var followsPlayer: bool = false
 var willSrikte: bool = false
