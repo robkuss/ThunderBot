@@ -1,8 +1,7 @@
-[gd_scene load_steps=22 format=3 uid="uid://chdo1pwjhbf16"]
+[gd_scene load_steps=21 format=3 uid="uid://chdo1pwjhbf16"]
 
 [ext_resource type="Script" path="res://entities/player/player.gd" id="1_fvarc"]
 [ext_resource type="AudioStream" uid="uid://b7c8wpey7tpsw" path="res://sounds/power_up.wav" id="3_cv1sm"]
-[ext_resource type="AudioStream" uid="uid://d3rv27mx5itrg" path="res://sounds/death.wav" id="4_db657"]
 [ext_resource type="Texture2D" uid="uid://bhds7lotu11p1" path="res://assets/thunderbot_idle_animation.png" id="4_s0oel"]
 [ext_resource type="Texture2D" uid="uid://crhywrj6nxdir" path="res://assets/umbrella.png" id="5_d23jm"]
 [ext_resource type="Texture2D" uid="uid://di0mxk2dw7flk" path="res://assets/thunderbot_shocked.png" id="5_uwvvs"]
@@ -158,9 +157,6 @@ shape = SubResource("CapsuleShape2D_1yhr1")
 
 [node name="PowerUpSound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("3_cv1sm")
-
-[node name="DeathSound" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource("4_db657")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_ejsyn")
