@@ -1,13 +1,11 @@
-[gd_scene load_steps=17 format=3 uid="uid://dx5afxi75t7en"]
+[gd_scene load_steps=15 format=3 uid="uid://ro5pq1dcl5kp"]
 
 [ext_resource type="PackedScene" uid="uid://bq13g2y7uf3dd" path="res://entities/rain/rain.tscn" id="1_76uw0"]
-[ext_resource type="PackedScene" uid="uid://n5lp24v7fa51" path="res://entities/effects/light_flash_effect.tscn" id="1_gnr6j"]
+[ext_resource type="PackedScene" path="res://entities/effects/light_flash_effect.tscn" id="1_gnr6j"]
 [ext_resource type="PackedScene" uid="uid://ytkv42c10utj" path="res://entities/lightning/lightning.tscn" id="2_bkg6c"]
-[ext_resource type="Texture2D" uid="uid://cqr7hpexqmdn3" path="res://assets/sky.png" id="3_glfdt"]
+[ext_resource type="Texture2D" uid="uid://dlpvxlqxeuab7" path="res://assets/sky.png" id="3_glfdt"]
 [ext_resource type="PackedScene" uid="uid://chdo1pwjhbf16" path="res://entities/player/player.tscn" id="4_34qqu"]
-[ext_resource type="Texture2D" uid="uid://dvtal75k75h7b" path="res://assets/PlayerHpBar.png" id="5_fs3gr"]
-[ext_resource type="Texture2D" uid="uid://cy6rdqu58kxgs" path="res://assets/PlayerHpBarFront.png" id="6_cnwk3"]
-[ext_resource type="Script" path="res://levels/Levels/HealthBar.gd" id="7_antib"]
+[ext_resource type="PackedScene" uid="uid://dc73q1pp0oqgr" path="res://levels/Levels/texture_progress_bar.tscn" id="6_3e7px"]
 [ext_resource type="PackedScene" uid="uid://bvbmeru7je4ei" path="res://entities/repairShop/repairShop.tscn" id="8_jw6vm"]
 [ext_resource type="PackedScene" uid="uid://dp2wrumco0isy" path="res://entities/tilemap/tile_map.tscn" id="9_ktgcx"]
 [ext_resource type="PackedScene" uid="uid://cyjut45orls8m" path="res://entities/collectables/umbrella.tscn" id="10_6disy"]
@@ -49,13 +47,7 @@ position = Vector2(88, -40)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="TextureProgressBar" type="TextureProgressBar" parent="CanvasLayer" node_paths=PackedStringArray("player")]
-z_index = 2
-offset_right = 288.0
-offset_bottom = 64.0
-texture_under = ExtResource("5_fs3gr")
-texture_progress = ExtResource("6_cnwk3")
-script = ExtResource("7_antib")
+[node name="TextureProgressBar" parent="CanvasLayer" node_paths=PackedStringArray("player") instance=ExtResource("6_3e7px")]
 player = NodePath("../../player")
 
 [node name="repairShop" parent="." instance=ExtResource("8_jw6vm")]
