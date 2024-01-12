@@ -1,0 +1,113 @@
+[gd_scene load_steps=5 format=3 uid="uid://c87mcfxrsvscf"]
+
+[ext_resource type="Texture2D" uid="uid://bbd6cs5onjl5" path="res://assets/MenuBackGround.png" id="1_wlj14"]
+[ext_resource type="PackedScene" uid="uid://cv2lbvep5sn6u" path="res://levels/mainMenu/button.tscn" id="2_cspn3"]
+[ext_resource type="Script" path="res://levels/mainMenu/mainMenuButton.gd" id="3_51i2a"]
+[ext_resource type="Script" path="res://levels/mainMenu/nextLevelButton.gd" id="4_u8yf1"]
+
+[node name="nextLevelMenu" type="CenterContainer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -540.0
+offset_top = -540.0
+offset_right = 540.0
+offset_bottom = 540.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="."]
+custom_minimum_size = Vector2(384, 576)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Margin"]
+layout_mode = 2
+texture = ExtResource("1_wlj14")
+expand_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="Margin/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Label" type="Label" parent="Margin/VBoxContainer/MarginContainer2"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 38
+text = "Congratulations"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="Margin/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Margin/VBoxContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="Label" type="Label" parent="Margin/VBoxContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "You Made it to the workshop alive! 
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Label2" type="Label" parent="Margin/VBoxContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 18
+text = "Many more adventures are waiting for You!
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="PanelContainer" type="Container" parent="Margin/VBoxContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label3" type="Label" parent="Margin/VBoxContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 18
+text = "Proceed To the next Level?
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="VBoxContainer" type="HBoxContainer" parent="Margin/VBoxContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="MainMenuButton" parent="Margin/VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer" instance=ExtResource("2_cspn3")]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "Main Menu"
+script = ExtResource("3_51i2a")
+
+[node name="NextLevelButton" parent="Margin/VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer" instance=ExtResource("2_cspn3")]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+text = "Next Level"
+script = ExtResource("4_u8yf1")
+
+[connection signal="button_up" from="Margin/VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer/MainMenuButton" to="Margin/VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer/MainMenuButton" method="_on_button_up"]
+[connection signal="button_up" from="Margin/VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer/NextLevelButton" to="Margin/VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer/NextLevelButton" method="_on_button_up"]
