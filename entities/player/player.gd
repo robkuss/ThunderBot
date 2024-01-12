@@ -141,7 +141,7 @@ func lightningStrike():
 	$StunTimer.start((EFFECT_DURATION))
 	health -= 15.0
 	umbrella_state = 0
-	
+	$AnimatedSprite2D/Umbrella.region_rect = umbrella_sprite[0]
 
 
 func restoreSpeed():
