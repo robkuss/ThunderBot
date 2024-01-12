@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bbd6cs5onjl5" path="res://assets/MenuBackGround.png" id="1_wlj14"]
 [ext_resource type="PackedScene" uid="uid://cv2lbvep5sn6u" path="res://levels/mainMenu/button.tscn" id="2_cspn3"]
 [ext_resource type="Script" path="res://levels/mainMenu/mainMenuButton.gd" id="3_51i2a"]
-[ext_resource type="Script" path="res://levels/mainMenu/nextLevelButton.gd" id="4_u8yf1"]
+[ext_resource type="Script" path="res://levels/mainMenu/startButton.gd" id="4_b8hda"]
 
 [node name="nextLevelMenu" type="CenterContainer"]
 anchors_preset = 8
@@ -107,7 +107,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 24
 text = "Next Level"
-script = ExtResource("4_u8yf1")
+script = ExtResource("4_b8hda")
 
 [connection signal="button_up" from="Margin/VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer/MainMenuButton" to="Margin/VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer/MainMenuButton" method="_on_button_up"]
 [connection signal="button_up" from="Margin/VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer/NextLevelButton" to="Margin/VBoxContainer/MarginContainer/VBoxContainer/VBoxContainer/NextLevelButton" method="_on_button_up"]
