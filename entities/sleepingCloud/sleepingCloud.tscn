@@ -1,7 +1,11 @@
 [gd_scene load_steps=10 format=3 uid="uid://b4q5ydt51ce1m"]
 
 [ext_resource type="Script" path="res://entities/sleepingCloud/sleepingCloud.gd" id="1_0qm86"]
+<<<<<<< HEAD
+[ext_resource type="Texture2D" uid="uid://b8jka1vihmfey" path="res://assets/SleepingCloud.png" id="1_x2s6u"]
+=======
 [ext_resource type="Texture2D" uid="uid://cj5lufboj7g1y" path="res://assets/SleepingCloud.png" id="1_x2s6u"]
+>>>>>>> 98b660cc2b60463098d6e5773bd7a81f2dc27cad
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_34ux8"]
 atlas = ExtResource("1_x2s6u")
