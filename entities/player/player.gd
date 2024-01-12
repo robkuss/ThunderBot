@@ -14,6 +14,8 @@ const REDUCED_SPEED = SPEED / 2
 const REDUCED_JUMP_VELOCITY = -250
 const EFFECT_DURATION_SEC = 1
 
+const COYOTE_TIME = 0.1
+
 const DEATH_HEIGHT = 400
 # 0 = no umbrella, 1 = umbrella, 2 = worn umbrella, 3 = broken umbrella, 4 = conductive umbrella
 var umbrella_state = 0
@@ -79,7 +81,7 @@ func handle_movement(delta):
 		velocity.y += gravity * delta
 	else:
 		coyote = true
-		$CoyoteTimer.start(0.1)
+		$CoyoteTimer.start(COYOTE_TIME)
 
 	# Handle Jump.
 	if Input.is_action_just_pressed("ui_accept"):
