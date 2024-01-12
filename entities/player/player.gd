@@ -124,6 +124,7 @@ func restoreHealthReducement():
 func lightningCloud():
 	current_speed = 0
 	current_jump_velocity = 0
+	$AnimatedSprite2D.play("shocked")
 	$StunTimer.start(EFFECT_DURATION)
 
 
@@ -143,6 +144,7 @@ func lightningStrike():
 func restoreSpeed():
 	current_speed = SPEED
 	current_jump_velocity = JUMP_VELOCITY
+	$AnimatedSprite2D.play("idle")
 	
 func die():
 	#queue_free()
