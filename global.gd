@@ -1,5 +1,7 @@
 extends Node
 
+var wrenches = 0
+
 var level
 var level_paths = [
 	"res://levels/mainMenu/mainMenu.tscn",

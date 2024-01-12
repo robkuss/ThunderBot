@@ -113,6 +113,7 @@ func toss_umbrella():
 
 func collect_wrench():
 	health = min(MAX_HEALTH, health + HEALTH_RECOVERY)
+	Global.wrenches = Global.wrenches + 1
 	$PowerUpSound.play()
 
 
