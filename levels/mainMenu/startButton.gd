@@ -1,5 +1,5 @@
 extends Button
-const path = "res://entities/main/main.tscn"
+const path = "res://levels/Levels/Level1.tscn"
 
 func _on_button_up():
 	print("start")
