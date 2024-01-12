@@ -14,10 +14,11 @@ func _process(delta):
 		$Inside.region_rect = insideSprite[0]
 	else:
 		$Inside.region_rect = insideSprite[1]
+	
+	
 
-func _on_player_interaction(body):
+
+func _on_body_entered(body):
 	if body.name == "player" && Global.wrenches == 3:
-		body.repairShop()
 		Global.change_level()
 		get_tree().change_scene_to_file("res://levels/NextLevelMenu/nextLevelMenu.tscn")
-	

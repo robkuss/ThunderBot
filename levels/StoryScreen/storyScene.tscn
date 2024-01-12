@@ -25,14 +25,18 @@ theme_override_constants/margin_bottom = 20
 [node name="Label" type="Label" parent="VBoxContainer/MarginContainer"]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_font_sizes/font_size = 64
-text = "Du bist Robothor! Der mächtigste Robotor-Gott im gesamten Universum!
-Du hast fast keine Schwäche und bist unbesiegbar!
-Doch eines Tages, du bist gerade nachts im Wald Heldentaten vollbringen, passiert das Unvorstellbare....
+theme_override_font_sizes/font_size = 56
+text = "You are Robothor! The mightiest mechanical deity
+known to this universe!
+Nigh invincible and utterly undefeatable!
+And yet, on this accursed night, as you are seeking to accomplish more acts of heroism, an unimaginable blight descends upon you...
 
-Es beginnt zu regnen! Deine einzige Schwäche! 
-Schnell sammle alle drei Schraubenschlüssel und begebe dich in die Werkstatt, um dich zu retten!
-Viel Glück"
+RAIN!! Your only weakness, deteriorating your perfect body!
+The vile cumuli have banded together in an effort to
+assasinate you!
+Gather your wrenches and seek reprieve in a workshop!
+Now, swift as lighting, foil their plans!
+"
 horizontal_alignment = 1
 autowrap_mode = 2
 
