@@ -104,7 +104,7 @@ horizontal_alignment = 1
 custom_minimum_size = Vector2(960, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 40
-text = "Robert Kuss"
+text = "Robert Kuss    Kilian Stock    Selina Kutz"
 horizontal_alignment = 1
 
 [node name="HSeparator4" type="HSeparator" parent="VBoxContainer"]
