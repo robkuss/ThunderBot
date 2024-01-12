@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://cy6rdqu58kxgs" path="res://assets/PlayerHpBarFront.png" id="6_g7xp7"]
 [ext_resource type="Script" path="res://levels/Levels/HealthBar.gd" id="7_dsvmp"]
 [ext_resource type="PackedScene" uid="uid://bvbmeru7je4ei" path="res://entities/repairShop/repairShop.tscn" id="8_21ow2"]
-[ext_resource type="PackedScene" uid="uid://dp2wrumco0isy" path="res://entities/main/tile_map.tscn" id="9_e73fo"]
+[ext_resource type="PackedScene" uid="uid://dp2wrumco0isy" path="res://entities/tilemap/tile_map.tscn" id="9_e73fo"]
 [ext_resource type="PackedScene" uid="uid://d01pq8vpi5qsu" path="res://entities/cryingCloud/cryingCloud.tscn" id="10_pq0wr"]
 [ext_resource type="PackedScene" uid="uid://ch624lnkgw2m0" path="res://entities/lightningCloud/lightningCloud.tscn" id="11_hxusv"]
 [ext_resource type="PackedScene" uid="uid://bji56jubj4juv" path="res://entities/collectables/wrench.tscn" id="12_c20l8"]
