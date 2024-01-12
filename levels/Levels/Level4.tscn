@@ -90,7 +90,7 @@ position = Vector2(791, -324)
 position = Vector2(1288, 130)
 
 [node name="sleepingCloud2" parent="." instance=ExtResource("13_cgl2x")]
-position = Vector2(1714, -434)
+position = Vector2(1714, -423)
 
 [node name="cryingCloud2" parent="." instance=ExtResource("15_f65at")]
 position = Vector2(1903, -147)
