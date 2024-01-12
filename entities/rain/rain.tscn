@@ -48,6 +48,6 @@ size_flags_stretch_ratio = 0.0
 
 [node name="rain_sprite" type="Sprite2D" parent="."]
 material = SubResource("ShaderMaterial_a5117")
-scale = Vector2(2719, 1860)
+scale = Vector2(5000, 1860)
 texture = SubResource("CanvasTexture_pahnn")
 centered = false

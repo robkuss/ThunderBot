@@ -1,5 +1,6 @@
-[gd_scene load_steps=15 format=3 uid="uid://cmk1wt03b00es"]
+[gd_scene load_steps=16 format=3 uid="uid://cmk1wt03b00es"]
 
+[ext_resource type="PackedScene" uid="uid://bq13g2y7uf3dd" path="res://entities/rain/rain.tscn" id="1_c5kpx"]
 [ext_resource type="PackedScene" uid="uid://dp2wrumco0isy" path="res://entities/tilemap/tile_map.tscn" id="1_vq20g"]
 [ext_resource type="PackedScene" uid="uid://ytkv42c10utj" path="res://entities/lightning/lightning.tscn" id="2_4of7d"]
 [ext_resource type="PackedScene" uid="uid://chdo1pwjhbf16" path="res://entities/player/player.tscn" id="2_27hof"]
@@ -20,6 +21,9 @@ script/source = "extends Node
 
 [node name="Main" type="Node"]
 script = SubResource("GDScript_qqrve")
+
+[node name="rain" parent="." instance=ExtResource("1_c5kpx")]
+position = Vector2(-214, -493)
 
 [node name="lightning" parent="." instance=ExtResource("2_4of7d")]
 z_index = 1
