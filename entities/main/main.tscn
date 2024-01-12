@@ -1,13 +1,10 @@
-[gd_scene load_steps=15 format=3 uid="uid://cmk1wt03b00es"]
+[gd_scene load_steps=13 format=3 uid="uid://cmk1wt03b00es"]
 
-[ext_resource type="Script" path="res://entities/main/main.gd" id="1_pxdcn"]
 [ext_resource type="PackedScene" uid="uid://dp2wrumco0isy" path="res://entities/tilemap/tile_map.tscn" id="1_vq20g"]
 [ext_resource type="PackedScene" uid="uid://ytkv42c10utj" path="res://entities/lightning/lightning.tscn" id="2_4of7d"]
 [ext_resource type="PackedScene" uid="uid://chdo1pwjhbf16" path="res://entities/player/player.tscn" id="2_27hof"]
 [ext_resource type="Texture2D" uid="uid://ddooga8idbjks" path="res://assets/sky.png" id="2_lk3kv"]
-[ext_resource type="AudioStream" uid="uid://8dwr3f6hruh2" path="res://sounds/rain.wav" id="4_vv8ff"]
 [ext_resource type="PackedScene" uid="uid://d01pq8vpi5qsu" path="res://entities/cryingCloud/cryingCloud.tscn" id="6_35e3e"]
-[ext_resource type="PackedScene" uid="uid://bq13g2y7uf3dd" path="res://entities/rain/rain.tscn" id="6_moep4"]
 [ext_resource type="PackedScene" uid="uid://ch624lnkgw2m0" path="res://entities/lightningCloud/lightningCloud.tscn" id="7_3uy7d"]
 [ext_resource type="Texture2D" uid="uid://cppyka5sas75f" path="res://assets/PlayerHpBar.png" id="7_rt62e"]
 [ext_resource type="Script" path="res://entities/main/HealthBar.gd" id="8_0l5i0"]
@@ -15,13 +12,12 @@
 [ext_resource type="PackedScene" uid="uid://bji56jubj4juv" path="res://entities/collectables/wrench.tscn" id="8_shni7"]
 [ext_resource type="PackedScene" uid="uid://cyjut45orls8m" path="res://entities/collectables/umbrella.tscn" id="9_b6xgn"]
 
-[node name="Main" type="Node"]
-script = ExtResource("1_pxdcn")
+[sub_resource type="GDScript" id="GDScript_qqrve"]
+script/source = "extends Node
+"
 
-[node name="rain" parent="." instance=ExtResource("6_moep4")]
-z_index = 1
-position = Vector2(-1000, -500)
-scale = Vector2(5, 5)
+[node name="Main" type="Node"]
+script = SubResource("GDScript_qqrve")
 
 [node name="lightning" parent="." instance=ExtResource("2_4of7d")]
 z_index = 1
@@ -37,10 +33,6 @@ motion_scale = Vector2(0, 0)
 scale = Vector2(2, 2)
 texture = ExtResource("2_lk3kv")
 centered = false
-
-[node name="RainSound" type="AudioStreamPlayer2D" parent="."]
-scale = Vector2(4, 4)
-stream = ExtResource("4_vv8ff")
 
 [node name="player" parent="." instance=ExtResource("2_27hof")]
 position = Vector2(22, -30)

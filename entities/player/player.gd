@@ -5,11 +5,11 @@ const SPEED = 280.0
 const JUMP_VELOCITY = -450.0
 # Health constants
 const MAX_HEALTH = 100
-const HEALTH_REDUCEMENT = 0.5
+const HEALTH_REDUCEMENT = 0.05
 const HEALTH_RECOVERY = 10
 # EFfect constants
 const UMBRELLA_DURATION = 5000
-const INCREASED_CORROSION = 0.05
+const INCREASED_CORROSION = 0.5
 const REDUCED_SPEED = 150
 const REDUCED_JUMP_VELOCITY = -250
 const EFFECT_DURATION = 1
@@ -35,6 +35,9 @@ func _ready():
 
 var rng = RandomNumberGenerator.new()
 func _physics_process(delta):
+	if (!$RainSound.playing):
+		$RainSound.play()
+	
 	if (!isGameOver):
 		pass#print(health)
 	
@@ -124,6 +127,7 @@ func restoreHealthReducement():
 func lightningCloud():
 	current_speed = 0
 	current_jump_velocity = 0
+	$AnimatedSprite2D.play("shocked")
 	$StunTimer.start(EFFECT_DURATION)
 
 
@@ -137,12 +141,13 @@ func lightningStrike():
 	$StunTimer.start((EFFECT_DURATION))
 	health -= 15.0
 	umbrella_state = 0
-	
+	$AnimatedSprite2D/Umbrella.region_rect = umbrella_sprite[0]
 
 
 func restoreSpeed():
 	current_speed = SPEED
 	current_jump_velocity = JUMP_VELOCITY
+	$AnimatedSprite2D.play("idle")
 	
 func die():
 	#queue_free()
