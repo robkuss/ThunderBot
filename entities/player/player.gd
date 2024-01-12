@@ -68,8 +68,9 @@ func _physics_process(delta):
 			var instance = menu.instantiate()
 			add_child(instance)
 			get_tree().paused = true
-			
-		
+	
+	$Camera2D/Rust.modulate = Color(1,1,1, (1-(health / MAX_HEALTH)))
+	
 
 
 func handle_corrosion():

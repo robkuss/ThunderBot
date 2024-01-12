@@ -1,15 +1,16 @@
-[gd_scene load_steps=23 format=3 uid="uid://chdo1pwjhbf16"]
+[gd_scene load_steps=24 format=3 uid="uid://chdo1pwjhbf16"]
 
 [ext_resource type="Script" path="res://entities/player/player.gd" id="1_fvarc"]
-[ext_resource type="Texture2D" uid="uid://cpr1j3rhnqmfc" path="res://assets/wrench_score.png" id="2_bi1b1"]
-[ext_resource type="AudioStream" uid="uid://bc3brsv8hjitq" path="res://sounds/power_up.wav" id="3_cv1sm"]
-[ext_resource type="Texture2D" uid="uid://cqp56i45de0gj" path="res://assets/thunderbot_idle_animation.png" id="4_s0oel"]
-[ext_resource type="Texture2D" uid="uid://bv06plcgrn1k4" path="res://assets/umbrella.png" id="5_d23jm"]
-[ext_resource type="Texture2D" uid="uid://dwlbamfer0uut" path="res://assets/thunderbot_shocked.png" id="5_uwvvs"]
-[ext_resource type="AudioStream" uid="uid://ccqmti44levcr" path="res://sounds/umbrella_collect.wav" id="6_wcoih"]
-[ext_resource type="AudioStream" uid="uid://bp07ab16p6tp" path="res://sounds/umbrella_carry.wav" id="7_o4r1e"]
-[ext_resource type="AudioStream" uid="uid://bno7swjbm2eok" path="res://sounds/umbrella_warning.wav" id="8_saptn"]
-[ext_resource type="AudioStream" uid="uid://c568w44ewtqwf" path="res://sounds/rain.wav" id="10_nm00t"]
+[ext_resource type="Texture2D" uid="uid://cfbgwsm70gf3v" path="res://assets/wrench_score.png" id="2_bi1b1"]
+[ext_resource type="AudioStream" uid="uid://jtsh7bm1cru4" path="res://sounds/power_up.wav" id="3_cv1sm"]
+[ext_resource type="Texture2D" uid="uid://vvry0w7j2wct" path="res://assets/rust.png" id="3_un4on"]
+[ext_resource type="Texture2D" uid="uid://bfpcihurqviwn" path="res://assets/thunderbot_idle_animation.png" id="4_s0oel"]
+[ext_resource type="Texture2D" uid="uid://bpnbo7inlqeev" path="res://assets/umbrella.png" id="5_d23jm"]
+[ext_resource type="Texture2D" uid="uid://375rpjqawuh8" path="res://assets/thunderbot_shocked.png" id="5_uwvvs"]
+[ext_resource type="AudioStream" uid="uid://deffq07iiku4l" path="res://sounds/umbrella_collect.wav" id="6_wcoih"]
+[ext_resource type="AudioStream" uid="uid://dhsx6atbupe06" path="res://sounds/umbrella_carry.wav" id="7_o4r1e"]
+[ext_resource type="AudioStream" uid="uid://bnh2gug5oxcu1" path="res://sounds/umbrella_warning.wav" id="8_saptn"]
+[ext_resource type="AudioStream" uid="uid://i5awgx4sys3f" path="res://sounds/rain.wav" id="10_nm00t"]
 
 [sub_resource type="GDScript" id="GDScript_ilpef"]
 script/source = "extends Node
@@ -163,6 +164,11 @@ z_index = 2
 position = Vector2(211, -115)
 texture = ExtResource("2_bi1b1")
 region_enabled = true
+
+[node name="Rust" type="Sprite2D" parent="Camera2D"]
+z_index = 1
+scale = Vector2(2, 2)
+texture = ExtResource("3_un4on")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, 7)
