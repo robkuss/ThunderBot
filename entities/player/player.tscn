@@ -1,14 +1,14 @@
 [gd_scene load_steps=21 format=3 uid="uid://chdo1pwjhbf16"]
 
 [ext_resource type="Script" path="res://entities/player/player.gd" id="1_fvarc"]
-[ext_resource type="AudioStream" uid="uid://b7c8wpey7tpsw" path="res://sounds/power_up.wav" id="3_cv1sm"]
-[ext_resource type="Texture2D" uid="uid://bhds7lotu11p1" path="res://assets/thunderbot_idle_animation.png" id="4_s0oel"]
-[ext_resource type="Texture2D" uid="uid://crhywrj6nxdir" path="res://assets/umbrella.png" id="5_d23jm"]
-[ext_resource type="Texture2D" uid="uid://di0mxk2dw7flk" path="res://assets/thunderbot_shocked.png" id="5_uwvvs"]
-[ext_resource type="AudioStream" uid="uid://d27roum3gqr5y" path="res://sounds/umbrella_collect.wav" id="6_wcoih"]
-[ext_resource type="AudioStream" uid="uid://di77nj3470l87" path="res://sounds/umbrella_carry.wav" id="7_o4r1e"]
-[ext_resource type="AudioStream" uid="uid://bfamxionjd3rk" path="res://sounds/umbrella_warning.wav" id="8_saptn"]
-[ext_resource type="AudioStream" uid="uid://8dwr3f6hruh2" path="res://sounds/rain.wav" id="10_nm00t"]
+[ext_resource type="AudioStream" uid="uid://00walm2ft82t" path="res://sounds/power_up.wav" id="3_cv1sm"]
+[ext_resource type="Texture2D" uid="uid://qr040r3vas4a" path="res://assets/thunderbot_idle_animation.png" id="4_s0oel"]
+[ext_resource type="Texture2D" uid="uid://csp0yptbfjxhn" path="res://assets/umbrella.png" id="5_d23jm"]
+[ext_resource type="Texture2D" uid="uid://d364hlf8fivna" path="res://assets/thunderbot_shocked.png" id="5_uwvvs"]
+[ext_resource type="AudioStream" uid="uid://511rd1xeq3d3" path="res://sounds/umbrella_collect.wav" id="6_wcoih"]
+[ext_resource type="AudioStream" uid="uid://dmetv16456afp" path="res://sounds/umbrella_carry.wav" id="7_o4r1e"]
+[ext_resource type="AudioStream" uid="uid://715uq0gs4mwq" path="res://sounds/umbrella_warning.wav" id="8_saptn"]
+[ext_resource type="AudioStream" uid="uid://c3s3n4f8p4b2l" path="res://sounds/rain.wav" id="10_nm00t"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1yhr1"]
 radius = 18.0
@@ -178,5 +178,7 @@ stream = ExtResource("8_saptn")
 
 [node name="RainSound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("10_nm00t")
+
+[node name="CoyoteTimer" type="Timer" parent="."]
 
 [connection signal="timeout" from="StunTimer" to="." method="restoreSpeed"]
