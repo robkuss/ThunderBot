@@ -5,7 +5,7 @@ const SPEED = 280.0
 const JUMP_VELOCITY = -450.0
 # Health constants
 const MAX_HEALTH = 100
-const HEALTH_REDUCEMENT = 0.05
+const HEALTH_REDUCEMENT = 0.5
 const HEALTH_RECOVERY = 10
 # EFfect constants
 const UMBRELLA_DURATION = 5000
@@ -36,7 +36,7 @@ func _ready():
 var rng = RandomNumberGenerator.new()
 func _physics_process(delta):
 	if (!isGameOver):
-		print(health)
+		pass#print(health)
 	
 	# Reduce health
 	if umbrella_state == 0 or umbrella_state >= 3:
@@ -88,10 +88,9 @@ func handle_movement(delta):
 			elif Input.is_action_pressed("ui_right"):
 				$AnimatedSprite2D.flip_h = false
 	else:
-		velocity.x = move_toward(velocity.x, 0, current_speed)
+		velocity.x = move_toward(velocity.x, 0, SPEED)
 
 	move_and_slide()
-
 
 func receive_umbrella():
 	if umbrella_state == 0:
@@ -131,6 +130,14 @@ func lightningCloud():
 func sleepingCloud():
 	current_speed = REDUCED_SPEED
 	current_jump_velocity = REDUCED_JUMP_VELOCITY
+	
+func lightningStrike():
+	current_speed = 0
+	current_jump_velocity = 0
+	$StunTimer.start((EFFECT_DURATION))
+	health -= 15.0
+	umbrella_state = 0
+	
 
 
 func restoreSpeed():
