@@ -18,5 +18,6 @@ func _process(delta):
 func _on_player_interaction(body):
 	if body.name == "player" && Global.wrenches == 3:
 		body.repairShop()
+		Global.change_level()
 		get_tree().change_scene_to_file("res://levels/NextLevelMenu/nextLevelMenu.tscn")
 	
