@@ -4,6 +4,7 @@ var wrenches = 0
 
 var level = 0
 var level_paths = [
+	"res://levels/Levels/Level0.tscn",
 	"res://levels/Levels/Level1.tscn",
 	"res://levels/Levels/Level2.tscn",
 	"res://levels/Levels/Level3.tscn",

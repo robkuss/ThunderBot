@@ -1,9 +1,9 @@
 [gd_scene load_steps=15 format=3 uid="uid://cmk1wt03b00es"]
 
 [ext_resource type="PackedScene" uid="uid://bq13g2y7uf3dd" path="res://entities/rain/rain.tscn" id="1_g4oyw"]
-[ext_resource type="PackedScene" path="res://entities/effects/light_flash_effect.tscn" id="1_i1kvf"]
+[ext_resource type="PackedScene" uid="uid://n5lp24v7fa51" path="res://entities/effects/light_flash_effect.tscn" id="1_i1kvf"]
 [ext_resource type="PackedScene" uid="uid://ytkv42c10utj" path="res://entities/lightning/lightning.tscn" id="2_0upo4"]
-[ext_resource type="Texture2D" uid="uid://dlpvxlqxeuab7" path="res://assets/sky.png" id="3_d0iav"]
+[ext_resource type="Texture2D" uid="uid://dtcmlaj1eukrl" path="res://assets/sky.png" id="3_d0iav"]
 [ext_resource type="PackedScene" uid="uid://chdo1pwjhbf16" path="res://entities/player/player.tscn" id="4_6ugbo"]
 [ext_resource type="PackedScene" uid="uid://dc73q1pp0oqgr" path="res://levels/Levels/texture_progress_bar.tscn" id="6_vd5bg"]
 [ext_resource type="PackedScene" uid="uid://bvbmeru7je4ei" path="res://entities/repairShop/repairShop.tscn" id="8_21ow2"]
