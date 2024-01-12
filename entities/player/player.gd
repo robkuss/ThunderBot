@@ -23,6 +23,11 @@ var current_health_reducement = HEALTH_REDUCEMENT
 var current_speed = SPEED
 var current_jump_velocity = JUMP_VELOCITY
 
+var sprite = [Rect2( 0, 0, 32, 32),
+			  Rect2(32, 0, 32, 32),
+			  Rect2(64, 0, 32, 32),
+			  Rect2(96, 0, 32, 32)]
+
 var isGameOver = false
 
 var umbrella_sprite = [Rect2(0,0,0,0),Rect2(16,16,64,64),Rect2(102,0,76,96),Rect2(194,0,76,96)]
@@ -38,6 +43,8 @@ func _ready():
 func _physics_process(delta):
 	if (!$RainSound.playing):
 		$RainSound.play()
+		
+	$Camera2D/WrenchScore.region_rect = sprite[Global.wrenches]
 	
 	# Reduce health / update Umbrella state
 	handle_corrosion()
